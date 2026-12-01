@@ -29,19 +29,25 @@
   }
   .attention-line {
     flex: 0 0 auto;
-    margin: 0;
-    max-width: 36ch;
+    margin: 0 0 18px;
+    max-width: 16em;
     font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(1.22rem, 1.08rem + 0.7vw, 1.5rem);
-    line-height: 1.45;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 1.12;
+    letter-spacing: 0.012em;
     color: var(--ivory);
     text-wrap: balance;
+  }
+  .attention-mark {
+    color: #F8384C;
+    font-weight: 600;
   }
   .attention-film {
     flex: 0 1 auto;
     width: min(100%, 420px);
     min-height: 0;
+    margin-top: 6px;
     border: 1px solid var(--lacquer);
     border-radius: var(--r-lg);
     overflow: hidden;
@@ -57,38 +63,553 @@
     object-fit: contain;
     background: #081610;
   }
+  .attention .invite-stack {
+    flex: 0 0 auto;
+    width: min(100%, 420px);
+    grid-template-columns: minmax(0, 1fr);
+  }
   @media (min-width: 760px) {
     .attention {
       height: 100svh;
       max-height: 100svh;
-      padding: var(--s2) var(--s2);
-      gap: var(--s1);
+      padding: var(--s1) var(--s2) var(--s2);
+      gap: var(--s0);
       overflow: hidden;
     }
     .attention-film {
+      flex: 1 1 auto;
       width: auto;
       max-width: 100%;
-      height: auto;
-      max-height: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .attention-line {
+      font-size: 48px;
+      line-height: 1.08;
+      max-width: 18em;
+      margin-bottom: 22px;
+    }
+    .attention-film {
+      margin-top: 10px;
     }
     .attention-film video {
       width: auto;
-      height: auto;
-      max-width: min(100%, calc((100svh - 280px) * 9 / 16));
-      max-height: calc(100svh - 280px);
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
     }
+    .attention .invite-stack { width: min(100%, 520px); }
   }
 </style>
 </head>
 <body>
-<main class="attention">
+<main class="attention" id="content">
   <p class="wordmark">The Big Dinner</p>
-  <p class="attention-line">We ask for your undivided attention for the next two minutes. By the end, you will understand what we are doing, and why we are doing it.</p>
+  <p class="attention-line">We ask for your <span class="attention-mark">undivided attention</span> for the next <span class="attention-mark">two minutes</span>. By the end, you will understand what we are doing, and why we are doing it.</p>
   <div class="attention-film">
     <video controls playsinline preload="metadata" poster="/assets/film/explainer-poster.jpg" width="1080" height="1920" aria-label="The Big Dinner">
       <source src="/assets/film/explainer.mp4" type="video/mp4">
     </video>
   </div>
+  <div class="invite-stack">
+    <button class="invite-btn invite-btn-lg js-open-invite" type="button">Request an Invitation for The Big Dinner.</button>
+    <a class="community-btn invite-btn-lg" href="https://chat.whatsapp.com/LegheubyQ4JIOW3Tu0Rpbq" target="_blank" rel="noopener noreferrer">Join the Announcement Group</a>
+  </div>
 </main>
+
+<div id="cityOverlay" class="overlay" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+  <button class="scrim-close" type="button" tabindex="-1" aria-hidden="true"></button>
+  <button id="closeOverlay" class="overlay-close" type="button">Close</button>
+  <div class="overlay-page" id="pickerCity">
+    <div class="step-progress" data-step-dots aria-hidden="true">
+      <span class="dot is-on" data-dot="1"></span>
+      <span class="dot-line"></span>
+      <span class="dot" data-dot="2"></span>
+      <span class="dot-line"></span>
+      <span class="dot" data-dot="3"></span>
+    </div>
+    <p class="label">Step 1 of 3</p>
+    <h2 class="headline" id="overlayTitle">Where would you like<br><em>to join the room?</em></h2>
+    <p class="overlay-note">Select your city to continue.</p>
+    <div class="field">
+      <label class="sr" for="citySelect">City</label>
+      <select id="citySelect">
+        <option value="">Select a city</option>
+        <option value="delhi">Delhi</option>
+        <option value="bombay">Bombay</option>
+        <option value="london">London</option>
+        <option value="bengaluru">Bengaluru</option>
+        <option value="hyderabad">Hyderabad</option>
+        <option value="dubai">Dubai</option>
+        <option value="gurgaon">Gurgaon</option>
+      </select>
+    </div>
+    <button class="btn" id="cityContinue" type="button">Continue</button>
+  </div>
+  <div class="overlay-page" id="pickerApply" hidden>
+    <div class="step-progress" data-step-dots aria-hidden="true">
+      <span class="dot" data-dot="1"></span>
+      <span class="dot-line"></span>
+      <span class="dot" data-dot="2"></span>
+      <span class="dot-line"></span>
+      <span class="dot is-on" data-dot="3"></span>
+    </div>
+    <p class="label">Step 3 of 3</p>
+    <h2 class="headline" id="applyTitle">You are applying for<br><em id="selectedCityDisplay"></em></h2>
+    <p class="overlay-note">Answer honestly. That is the only criterion that matters.</p>
+    <div class="overlay-actions">
+      <button class="btn-line" id="applyBack" type="button">Back</button>
+      <a id="formLink" class="btn" href="#" target="_blank" rel="noopener noreferrer">Open the Form</a>
+    </div>
+  </div>
+</div>
+
+<div id="formNotice" class="form-notice" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="noticeTitle" hidden tabindex="-1">
+  <button class="form-notice-backdrop" type="button" tabindex="-1" aria-hidden="true"></button>
+  <div class="form-notice-panel">
+    <button class="form-notice-close" type="button">Close</button>
+    <div class="form-notice-body" data-lenis-prevent data-lenis-prevent-touch>
+      <p class="notice-read-first" id="noticeTitle">THREE THINGS MATTER: COURTESY. TARIFF. SERIOUSNESS.</p>
+      <div class="notice-step" id="noticeStep" hidden>
+        <div class="step-progress" data-step-dots aria-hidden="true">
+          <span class="dot" data-dot="1"></span>
+          <span class="dot-line"></span>
+          <span class="dot is-on" data-dot="2"></span>
+          <span class="dot-line"></span>
+          <span class="dot" data-dot="3"></span>
+        </div>
+        <p class="label">Step 2 of 3</p>
+      </div>
+      <h2 class="notice-dress">COURTESY</h2>
+      <p>An invitation is an invitation, not an obligation. If you wish to attend, you are welcome. If you do not, that is equally acceptable. What is not acceptable is silence. Failure to respond, or the discourtesy of ghosting, will result in permanent blacklisting from every future edition of The Big Dinner, across every city and country, without exception.</p>
+      <h2 class="notice-dress">TARIFF</h2>
+      <p>A tariff of <span id="noticeTariffAmount">₹5,000</span> applies to those selected. The Big Dinner is not a commercial venture. The tariff contributes towards the operational costs of organising an event of this standard. It also serves a purpose beyond the financial: a psychological filter, separating those who genuinely intend to attend from those attracted merely by the appearance of something fancy.</p>
+      <h2 class="notice-dress">SERIOUSNESS</h2>
+      <p>The Big Dinner is neither a founder community nor a networking event. We are largely indifferent to how much money you make or what title you hold. What matters to us is the depth, thought and substance of your answers to the questions in the application form. Your designation may open doors elsewhere. Here, your answers do the talking.</p>
+      <span id="noticeEnd" class="notice-end" aria-hidden="true"></span>
+    </div>
+    <div class="form-notice-bar">
+      <button class="btn-line" id="noticeBack" type="button" hidden>Back</button>
+      <div class="read-slot" id="readSlot">
+        <p class="read-hint" id="readHint">Scroll to read the full note</p>
+        <label class="read-check" for="noticeRead" hidden>
+          <input id="noticeRead" type="checkbox" disabled>
+          <span class="read-box" aria-hidden="true"></span>
+          I have read this
+        </label>
+      </div>
+      <button id="noticeContinue" class="btn" type="button" disabled>Continue</button>
+    </div>
+  </div>
+</div>
+
+<script src="/site.js"></script>
+<script>
+  var overlay = document.getElementById("cityOverlay");
+  var returnFocus = null;
+
+  var cityForms = {
+    delhi: "https://forms.gle/zVchUBLogxfGeH5g6",
+    bombay: "https://forms.gle/Am7Z96A1Ur1ZHF2X6",
+    london: "https://docs.google.com/forms/d/e/1FAIpQLSdZrsP5Gd6toGWuQ10uEYVDx4f6BnMFgIyjZlvAX9X7suuwQA/viewform",
+    bengaluru: "https://docs.google.com/forms/d/e/1FAIpQLSeOmRzh8oDVehdVauDcbmUsJTYla-mTBYo_91mjRAtQsW8XYw/viewform?usp=send_form",
+    hyderabad: "https://forms.gle/maV5MoNA5wGTWkjZ9",
+    dubai: "https://forms.gle/59dfvTV3jtLq1ws26",
+    gurgaon: "https://forms.gle/crgWDVsHNKjjUZ336"
+  };
+
+  var formNotice = document.getElementById("formNotice");
+  var noticeRead = document.getElementById("noticeRead");
+  var noticeContinue = document.getElementById("noticeContinue");
+  var noticeStep = document.getElementById("noticeStep");
+  var noticeBack = document.getElementById("noticeBack");
+  var noticeBody = formNotice.querySelector(".form-notice-body");
+  var noticeEnd = document.getElementById("noticeEnd");
+  var readSlot = document.getElementById("readSlot");
+  var readHint = document.getElementById("readHint");
+  var readLabel = formNotice.querySelector(".read-check");
+  var pendingFormUrl = "";
+  var pendingCity = "";
+  var noticeReturn = null;
+  var noticeMode = "direct";
+  var readReached = false;
+
+  function lockables() {
+    return [
+      document.querySelector("[data-nav]"),
+      document.getElementById("content"),
+      document.querySelector(".colophon"),
+      document.getElementById("soundToggle"),
+      overlay,
+      formNotice
+    ].filter(Boolean);
+  }
+
+  function setLocked(active) {
+    lockables().forEach(function (el) {
+      if (active && el !== active) el.setAttribute("inert", "");
+      else el.removeAttribute("inert");
+    });
+    var menuOpen = document.querySelector("[data-nav].is-open");
+    var shouldLock = !!(active || menuOpen);
+    document.documentElement.classList.toggle("is-modal", shouldLock);
+    document.body.classList.toggle("is-locked", shouldLock);
+  }
+
+  function focusables(root) {
+    return Array.prototype.filter.call(
+      root.querySelectorAll("a[href], button:not([disabled]):not([tabindex='-1']), select, textarea, input"),
+      function (el) {
+        if (el.closest("[hidden]")) return false;
+        return el.getClientRects().length > 0;
+      }
+    );
+  }
+
+  function showCityStep() {
+    document.getElementById("pickerCity").hidden = false;
+    document.getElementById("pickerApply").hidden = true;
+    overlay.setAttribute("aria-labelledby", "overlayTitle");
+  }
+
+  function showApplyStep() {
+    var select = document.getElementById("citySelect");
+    var option = select.options[select.selectedIndex];
+    document.getElementById("selectedCityDisplay").textContent = option ? option.text : "";
+    document.getElementById("formLink").setAttribute("href", cityForms[select.value]);
+    document.getElementById("pickerCity").hidden = true;
+    document.getElementById("pickerApply").hidden = false;
+    overlay.setAttribute("aria-labelledby", "applyTitle");
+  }
+
+  function openOverlay(event) {
+    if (event) event.preventDefault();
+    returnFocus = event && event.currentTarget ? event.currentTarget : document.querySelector(".invite-btn");
+    hideFormNotice();
+    resetNoticeGate();
+    showCityStep();
+    overlay.classList.add("is-open");
+    setLocked(overlay);
+    var select = document.getElementById("citySelect");
+    select.classList.remove("is-invalid");
+    select.focus();
+  }
+
+  function closeOverlay() {
+    overlay.classList.remove("is-open");
+    hideFormNotice();
+    resetNoticeGate();
+    showCityStep();
+    setLocked(null);
+    if (returnFocus && returnFocus.focus) returnFocus.focus();
+  }
+
+  document.querySelectorAll(".js-open-invite").forEach(function (el) {
+    el.addEventListener("click", openOverlay);
+  });
+  document.getElementById("closeOverlay").addEventListener("click", closeOverlay);
+  document.querySelectorAll(".scrim-close").forEach(function (button) {
+    button.addEventListener("click", function () {
+      if (overlay.classList.contains("is-open")) closeOverlay();
+    });
+  });
+  function setNoticeChrome(mode) {
+    noticeMode = mode === "picker" ? "picker" : "direct";
+    var picker = noticeMode === "picker";
+    noticeStep.hidden = !picker;
+    noticeBack.hidden = !picker;
+  }
+
+  function noticeFits() {
+    if (noticeBody.clientHeight < 80) return false;
+    return noticeBody.scrollHeight - noticeBody.clientHeight <= 4;
+  }
+
+  function noticeAtEnd() {
+    var last = noticeEnd.previousElementSibling;
+    if (!last) return false;
+    var text = last.getBoundingClientRect();
+    var box = noticeBody.getBoundingClientRect();
+    var remainder = noticeBody.scrollHeight - noticeBody.scrollTop - noticeBody.clientHeight;
+    return text.bottom >= box.top && text.bottom <= box.bottom + 4 && remainder <= 4;
+  }
+
+  function concealRead() {
+    readReached = false;
+    readSlot.classList.remove("is-ready");
+    readHint.hidden = false;
+    readHint.removeAttribute("aria-hidden");
+    readLabel.hidden = true;
+    noticeRead.disabled = true;
+    noticeRead.checked = false;
+    noticeContinue.disabled = true;
+  }
+
+  function revealRead() {
+    if (readReached && !readLabel.hidden) return;
+    readReached = true;
+    readLabel.hidden = false;
+    noticeRead.disabled = false;
+    readHint.setAttribute("aria-hidden", "true");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      readSlot.classList.add("is-ready");
+      return;
+    }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        readSlot.classList.add("is-ready");
+      });
+    });
+  }
+
+  var gateFrame = 0;
+  function refreshReadGate() {
+    if (gateFrame) return;
+    gateFrame = requestAnimationFrame(function () {
+      gateFrame = 0;
+      if (!formNotice.classList.contains("is-open")) return;
+      if (noticeRead.checked) {
+        revealRead();
+        return;
+      }
+      if (readReached) return;
+      if (noticeFits() || noticeAtEnd()) revealRead();
+    });
+  }
+
+  function openFormNotice(url, from, mode) {
+    pendingFormUrl = url || "";
+    noticeReturn = from || null;
+    var city = "";
+    if (from && from.getAttribute) city = from.getAttribute("data-city") || "";
+    if (!city && from && from.value) city = from.value;
+    pendingCity = city;
+    var tariff = document.getElementById("noticeTariffAmount");
+    if (tariff) {
+      tariff.textContent = city === "dubai" ? "AED 500" : "\u20B95,000";
+    }
+    concealRead();
+    setNoticeChrome(mode);
+    if (noticeMode === "picker") {
+      document.getElementById("pickerCity").hidden = true;
+      document.getElementById("pickerApply").hidden = true;
+    }
+    formNotice.hidden = false;
+    formNotice.classList.add("is-open");
+    noticeBody.scrollTop = 0;
+    setLocked(formNotice);
+    formNotice.focus();
+    requestAnimationFrame(refreshReadGate);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshReadGate);
+  }
+
+  function hideFormNotice() {
+    formNotice.classList.remove("is-open");
+    formNotice.hidden = true;
+  }
+
+  function resetNoticeGate() {
+    concealRead();
+    pendingFormUrl = "";
+    pendingCity = "";
+    setNoticeChrome("direct");
+  }
+
+  function trackFormContinue(city) {
+    try {
+      var set = window.tbdReadUtms ? window.tbdReadUtms() : null;
+      function tag(key) {
+        var value = set && set[key] ? String(set[key]).trim() : "";
+        return value || "none";
+      }
+      var cityName = (city || "").trim() || "none";
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.va("event", {
+        name: "FormContinue",
+        data: {
+          utm_content: tag("utm_content"),
+          utm_term: tag("utm_term"),
+          city: cityName.slice(0, 255),
+          utm_source: tag("utm_source"),
+          utm_medium: tag("utm_medium"),
+          utm_campaign: tag("utm_campaign")
+        }
+      });
+    } catch (err) {}
+  }
+
+  function isGoogleFormUrl(url) {
+    if (!url || url === "#") return false;
+    var parsed;
+    try { parsed = new URL(url, location.href); } catch (err) { return false; }
+    var host = parsed.hostname;
+    if (host === "forms.gle" || host === "www.forms.gle") return true;
+    if (host === "docs.google.com" || host === "forms.google.com") {
+      return parsed.pathname.indexOf("/forms/") === 0;
+    }
+    return false;
+  }
+
+  function cityFromFormLink(link) {
+    var city = link.getAttribute("data-city") || "";
+    if (!city && link.closest) {
+      var card = link.closest("[data-city]");
+      if (card) city = card.getAttribute("data-city") || "";
+    }
+    if (!city && link.id === "formLink") {
+      var select = document.getElementById("citySelect");
+      if (select) city = select.value || "";
+    }
+    return city;
+  }
+
+  function trackDirectFormOpen(event) {
+    if (event.defaultPrevented) return;
+    if (event.type === "click" && event.button !== 0) return;
+    var node = event.target;
+    if (!node || !node.closest) return;
+    var link = node.closest("a[href]");
+    if (!link || !isGoogleFormUrl(link.getAttribute("href"))) return;
+    if (event.type === "click" && link.closest(".invite-links")) return;
+    trackFormContinue(cityFromFormLink(link));
+  }
+
+  function closeFormNotice() {
+    var wasPicker = noticeMode === "picker";
+    hideFormNotice();
+    resetNoticeGate();
+    if (wasPicker && overlay.classList.contains("is-open")) {
+      showCityStep();
+      setLocked(overlay);
+      document.getElementById("citySelect").focus();
+      return;
+    }
+    setLocked(null);
+    if (noticeReturn && noticeReturn.focus) noticeReturn.focus();
+  }
+
+  function returnToNotice() {
+    setNoticeChrome("picker");
+    formNotice.hidden = false;
+    formNotice.classList.add("is-open");
+    var body = formNotice.querySelector(".form-notice-body");
+    if (body) body.scrollTop = 0;
+    setLocked(formNotice);
+    if (noticeRead.checked) {
+      revealRead();
+      noticeContinue.focus();
+    } else {
+      formNotice.focus();
+      requestAnimationFrame(refreshReadGate);
+    }
+  }
+
+  noticeBody.addEventListener("scroll", refreshReadGate, { passive: true });
+  noticeBody.addEventListener("scrollend", refreshReadGate);
+  noticeBody.addEventListener("touchend", refreshReadGate, { passive: true });
+  window.addEventListener("resize", refreshReadGate);
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(refreshReadGate).observe(noticeBody);
+  }
+
+  noticeRead.addEventListener("change", function () {
+    noticeContinue.disabled = !noticeRead.checked;
+  });
+
+  noticeContinue.addEventListener("click", function () {
+    if (!readReached || !noticeRead.checked) return;
+    if (noticeMode === "picker") {
+      var select = document.getElementById("citySelect");
+      if (!select.value || !cityForms[select.value]) return;
+      hideFormNotice();
+      showApplyStep();
+      setLocked(overlay);
+      document.getElementById("formLink").focus();
+      return;
+    }
+    if (!pendingFormUrl) return;
+    var url = pendingFormUrl;
+    trackFormContinue(pendingCity);
+    window.open(url, "_blank", "noopener,noreferrer");
+    hideFormNotice();
+    resetNoticeGate();
+    setLocked(null);
+    if (noticeReturn && noticeReturn.focus) noticeReturn.focus();
+  });
+
+  noticeBack.addEventListener("click", closeFormNotice);
+
+  document.getElementById("cityContinue").addEventListener("click", function () {
+    var select = document.getElementById("citySelect");
+    if (!select.value) {
+      select.classList.add("is-invalid");
+      select.focus();
+      return;
+    }
+    select.classList.remove("is-invalid");
+    openFormNotice(cityForms[select.value], select, "picker");
+  });
+
+  document.getElementById("applyBack").addEventListener("click", returnToNotice);
+
+  document.getElementById("formLink").addEventListener("click", function (event) {
+    var href = this.getAttribute("href");
+    if (!href || href === "#") {
+      event.preventDefault();
+      return;
+    }
+    closeOverlay();
+  });
+
+  formNotice.querySelector(".form-notice-close").addEventListener("click", closeFormNotice);
+  formNotice.querySelector(".form-notice-backdrop").addEventListener("click", closeFormNotice);
+
+  document.querySelectorAll(".invite-links a").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      openFormNotice(link.getAttribute("href"), link, "direct");
+    });
+  });
+
+  document.addEventListener("click", trackDirectFormOpen);
+  document.addEventListener("auxclick", trackDirectFormOpen);
+
+  document.addEventListener("keydown", function (event) {
+    var dialog = formNotice.classList.contains("is-open") ? formNotice : (overlay.classList.contains("is-open") ? overlay : null);
+    if (event.key === "Escape") {
+      if (formNotice.classList.contains("is-open")) closeFormNotice();
+      else if (overlay.classList.contains("is-open")) closeOverlay();
+      return;
+    }
+    if (event.key !== "Tab" || !dialog) return;
+    var items = focusables(dialog);
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  document.querySelectorAll("[data-art]").forEach(function (frame) {
+    var img = frame.querySelector("img");
+    if (!img) return;
+    img.addEventListener("error", function () { frame.classList.add("art-missing"); });
+  });
+
+  var params = new URLSearchParams(location.search);
+  if (params.get("invite") === "1") {
+    var clean = location.pathname.replace(/index\.html$/, "");
+    if (!clean) clean = "/";
+    history.replaceState(null, "", clean);
+    openOverlay();
+  }
+</script>
 </body>
 </html>
