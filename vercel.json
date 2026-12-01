@@ -1,0 +1,16 @@
+{
+  "headers": [
+    {
+      "source": "/14bbe1d23155a15a491f385c",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/14bbe1d23155a15a491f385c/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    }
+  ]
+}

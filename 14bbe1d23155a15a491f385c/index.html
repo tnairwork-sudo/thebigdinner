@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#102C1F">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no, email=no, address=no">
+<title>The Big Dinner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .attention {
+    box-sizing: border-box;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    padding: var(--s2) var(--s1) var(--s3);
+    gap: var(--s1);
+  }
+  .attention .wordmark {
+    flex: 0 0 auto;
+    width: auto;
+  }
+  .attention-line {
+    flex: 0 0 auto;
+    margin: 0;
+    max-width: 36ch;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.22rem, 1.08rem + 0.7vw, 1.5rem);
+    line-height: 1.45;
+    color: var(--ivory);
+    text-wrap: balance;
+  }
+  .attention-film {
+    flex: 0 1 auto;
+    width: min(100%, 420px);
+    min-height: 0;
+    border: 1px solid var(--lacquer);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: #081610;
+    box-shadow: var(--shadow);
+    line-height: 0;
+  }
+  .attention-film video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    background: #081610;
+  }
+  @media (min-width: 760px) {
+    .attention {
+      height: 100svh;
+      max-height: 100svh;
+      padding: var(--s2) var(--s2);
+      gap: var(--s1);
+      overflow: hidden;
+    }
+    .attention-film {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 100%;
+    }
+    .attention-film video {
+      width: auto;
+      height: auto;
+      max-width: min(100%, calc((100svh - 280px) * 9 / 16));
+      max-height: calc(100svh - 280px);
+    }
+  }
+</style>
+</head>
+<body>
+<main class="attention">
+  <p class="wordmark">The Big Dinner</p>
+  <p class="attention-line">We ask for your undivided attention for the next two minutes. By the end, you will understand what we are doing, and why we are doing it.</p>
+  <div class="attention-film">
+    <video controls playsinline preload="metadata" poster="/assets/film/explainer-poster.jpg" width="1080" height="1920" aria-label="The Big Dinner">
+      <source src="/assets/film/explainer.mp4" type="video/mp4">
+    </video>
+  </div>
+</main>
+</body>
+</html>
