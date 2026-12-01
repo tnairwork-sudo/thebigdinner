@@ -283,7 +283,7 @@ const fmtDay = (d) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]
 const nextDays = (n, from = 0) => Array.from({ length: n }, (_, i) => { const d = new Date(TODAY); d.setDate(d.getDate() + i + from); return fmtDay(d); });
 const HOURS = ['7 am','8 am','9 am','10 am','11 am','12 pm','1 pm','2 pm','3 pm','4 pm','5 pm','6 pm','7 pm','8 pm','9 pm','10 pm','11 pm'];
 const KINDS = ['Coffee','Dinner','A walk','A brainstorm'];
-const CITIES = ['Delhi','Bombay','Hyderabad','London','Dubai'];
+const CITIES = ['Delhi','Bombay','Hyderabad','Pune','London','Dubai'];
 const QUESTIONS = [
   { key: 'building', q: 'What are you building', mine: 'What I am building' },
   { key: 'principle', q: 'The principle that guides your life', mine: 'The principle I live by' },
@@ -308,6 +308,12 @@ const MAPS = {
     lake: { cx: 68, cy: 47, rx: 8, ry: 9, t: 'Hussain Sagar' },
     roads: ['M50,10 C90,20 96,90 50,112 C10,100 6,30 50,10', 'M0,74 L100,48', 'M60,0 L72,130', 'M10,40 L96,112'],
     areas: { 'Secunderabad': [84, 18], 'Begumpet': [68, 29], 'Jubilee Hills': [34, 52], 'Banjara Hills': [50, 62], 'Hitec City': [18, 64], 'Gachibowli': [18, 85], 'Kokapet': [10, 104], 'Old City': [76, 100] },
+  },
+  Pune: {
+    river: 'M0,78 C18,70 34,86 52,78 C68,70 82,88 100,80',
+    waterLabel: { t: 'Mula-Mutha', x: 58, y: 84, r: -4 },
+    roads: ['M48,8 C86,18 92,96 50,114 C12,102 8,28 48,8', 'M0,56 L100,50', 'M36,0 L62,130', 'M12,36 L90,108'],
+    areas: { 'Shivajinagar': [46, 24], 'Deccan': [30, 40], 'Camp': [64, 46], 'Koregaon Park': [80, 58], 'Kalyani Nagar': [78, 74], 'Kothrud': [26, 72], 'Baner': [22, 18] },
   },
   London: {
     river: 'M0,80 C15,75 25,88 40,84 C55,80 58,67 70,71 C82,75 86,92 100,88',
@@ -750,7 +756,7 @@ function Login({ onLogin, toast }) {
         <div className="mt-auto pt-10">
           <div className="w-full h-[1px]" style={{ background: 'var(--line)' }} />
           <p className="faint t-sm leading-relaxed mt-6 max-w-[36ch]">Only people who have been to a paid Big Dinner can come in. If you have, you're already on the list.</p>
-          <div className="label faint mt-6">Delhi &nbsp; Bombay &nbsp; Hyderabad &nbsp; London &nbsp; Dubai</div>
+          <div className="label faint mt-6">Delhi &nbsp; Bombay &nbsp; Hyderabad &nbsp; Pune &nbsp; London &nbsp; Dubai</div>
           <p className="display italic faint text-center mt-8" style={{ fontSize: 13, letterSpacing: '.04em' }} data-testid="credit-login">Architected by <span style={{ color: 'var(--gold)' }}>Nair &amp; Sahani</span></p>
         </div>
         </div>
