@@ -120,11 +120,6 @@
           <source src="/assets/reels/delhi.mp4" type="video/mp4">
         </video>
       </button>
-      <button class="reel-tile" type="button" aria-label="Hyderabad">
-        <video muted loop playsinline preload="metadata" poster="/assets/reels/hyderabad-poster.jpg" width="720" height="1280">
-          <source src="/assets/reels/hyderabad.mp4" type="video/mp4">
-        </video>
-      </button>
       <button class="reel-tile" type="button" aria-label="London">
         <video muted loop playsinline preload="metadata" poster="/assets/reels/london-poster.jpg" width="720" height="1280">
           <source src="/assets/reels/london.mp4" type="video/mp4">
@@ -207,13 +202,12 @@
     <div class="wrap">
       <div class="section-intro">
         <p class="label reveal">The Lineage</p>
-        <h2 class="headline reveal">21 editions held.<br><em>So far.</em></h2>
+        <h2 class="headline reveal">18 editions held.<br><em>So far.</em></h2>
       </div>
       <div class="edition-count" id="editionCount">
-        <p class="edition-total"><span data-to="21" data-total>21</span></p>
+        <p class="edition-total"><span data-to="18" data-total>18</span></p>
         <ul class="edition-cities">
           <li><span data-to="6">6</span> Bombay</li>
-          <li><span data-to="3">3</span> Hyderabad</li>
           <li><span data-to="1">1</span> London</li>
           <li><span data-to="11">11</span> Delhi</li>
         </ul>
@@ -236,7 +230,7 @@
       <div class="archive-head">
         <div>
           <p class="label reveal">Earlier evenings</p>
-          <h2 class="headline reveal">21 editions held.<br><em>Captured.</em></h2>
+          <h2 class="headline reveal">18 editions held.<br><em>Captured.</em></h2>
         </div>
         <a class="link-quiet reveal" href="/gallery.html">View all</a>
       </div>
@@ -378,21 +372,19 @@
     </div>
   </section>
 
-  <section class="frame city-card" data-art data-city="hyderabad">
+  <section class="frame city-card art-missing" data-art data-city="pune">
     <div class="city-flip">
       <div class="city-flip-inner">
         <div class="city-back" aria-hidden="true"><span class="city-seal"></span></div>
         <picture class="art">
-          <source type="image/webp" srcset="/assets/art/city-hyderabad-16x9.webp">
-          <img src="/assets/art/city-hyderabad-16x9.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+          <img src="/assets/art/city-pune-16x9.svg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
         </picture>
       </div>
     </div>
     <div class="frame-scrim"></div>
     <div class="frame-copy">
-      <h3 class="display art-title">Hyderabad</h3>
-      <p class="city-status">3 editions held.</p>
-      <p class="city-when" data-date="2026-11-20" hidden></p>
+      <h3 class="display art-title">Pune</h3>
+      <p class="city-status">Active</p>
     </div>
   </section>
 
@@ -457,7 +449,7 @@
         <a class="btn-line" data-city="delhi" href="https://forms.gle/zVchUBLogxfGeH5g6" target="_blank" rel="noopener noreferrer">Apply for Delhi</a>
         <a class="btn-line" data-city="bombay" href="https://forms.gle/Am7Z96A1Ur1ZHF2X6" target="_blank" rel="noopener noreferrer">Apply for Bombay</a>
         <a class="btn-line" data-city="london" href="https://docs.google.com/forms/d/e/1FAIpQLSdZrsP5Gd6toGWuQ10uEYVDx4f6BnMFgIyjZlvAX9X7suuwQA/viewform" target="_blank" rel="noopener noreferrer">Apply for London</a>
-        <a class="btn-line" data-city="hyderabad" href="https://forms.gle/maV5MoNA5wGTWkjZ9" target="_blank" rel="noopener noreferrer">Apply for Hyderabad</a>
+        <a class="btn-line" data-city="pune" href="https://forms.gle/kmytu8kWLQKz9DLH8" target="_blank" rel="noopener noreferrer">Request an Invitation for Pune</a>
         <a class="btn-line" data-city="dubai" href="https://forms.gle/59dfvTV3jtLq1ws26" target="_blank" rel="noopener noreferrer">Request an Invitation for The Big Dinner</a>
         <a class="btn-line" data-city="gurgaon" href="https://forms.gle/crgWDVsHNKjjUZ336" target="_blank" rel="noopener noreferrer">Request an Invitation for Gurgaon</a>
       </div>
@@ -467,7 +459,7 @@
 
 <footer class="colophon">
   <p class="wordmark">The Big Dinner</p>
-  <p class="label">Delhi · Bombay · London · Bengaluru · Hyderabad · Dubai · Gurgaon</p>
+  <p class="label">Delhi · Bombay · London · Bengaluru · Pune · Dubai · Gurgaon</p>
   <p class="colophon-line">The room fills itself with the people who show up.</p>
   <p class="colophon-mail"><a href="mailto:host@thebigdinner.in">host@thebigdinner.in</a></p>
   <nav class="colophon-nav" aria-label="House notes">
@@ -509,7 +501,7 @@
         <option value="bombay">Bombay</option>
         <option value="london">London</option>
         <option value="bengaluru">Bengaluru</option>
-        <option value="hyderabad">Hyderabad</option>
+        <option value="pune">Pune</option>
         <option value="dubai">Dubai</option>
         <option value="gurgaon">Gurgaon</option>
       </select>
@@ -617,7 +609,7 @@
     bombay: "https://forms.gle/Am7Z96A1Ur1ZHF2X6",
     london: "https://docs.google.com/forms/d/e/1FAIpQLSdZrsP5Gd6toGWuQ10uEYVDx4f6BnMFgIyjZlvAX9X7suuwQA/viewform",
     bengaluru: "https://docs.google.com/forms/d/e/1FAIpQLSeOmRzh8oDVehdVauDcbmUsJTYla-mTBYo_91mjRAtQsW8XYw/viewform?usp=send_form",
-    hyderabad: "https://forms.gle/maV5MoNA5wGTWkjZ9",
+    pune: "https://forms.gle/kmytu8kWLQKz9DLH8",
     dubai: "https://forms.gle/59dfvTV3jtLq1ws26",
     gurgaon: "https://forms.gle/crgWDVsHNKjjUZ336"
   };

@@ -283,7 +283,7 @@ const fmtDay = (d) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]
 const nextDays = (n, from = 0) => Array.from({ length: n }, (_, i) => { const d = new Date(TODAY); d.setDate(d.getDate() + i + from); return fmtDay(d); });
 const HOURS = ['7 am','8 am','9 am','10 am','11 am','12 pm','1 pm','2 pm','3 pm','4 pm','5 pm','6 pm','7 pm','8 pm','9 pm','10 pm','11 pm'];
 const KINDS = ['Coffee','Dinner','A walk','A brainstorm'];
-const CITIES = ['Delhi','Bombay','Hyderabad','London','Dubai'];
+const CITIES = ['Delhi','Bombay','Pune','London','Dubai'];
 const QUESTIONS = [
   { key: 'building', q: 'What are you building', mine: 'What I am building' },
   { key: 'principle', q: 'The principle that guides your life', mine: 'The principle I live by' },
@@ -304,10 +304,11 @@ const MAPS = {
     roads: ['M44,0 C50,30 52,60 62,90 C68,106 76,118 80,130', 'M40,20 L92,26', 'M44,58 L90,62', 'M56,84 L88,88'],
     areas: { 'Juhu': [46, 9], 'Khar': [60, 20], 'Bandra West': [46, 32], 'Worli': [50, 57], 'Lower Parel': [66, 68], 'Breach Candy': [58, 84], 'Malabar Hill': [64, 95], 'Kala Ghoda': [77, 109], 'Colaba': [80, 122] },
   },
-  Hyderabad: {
-    lake: { cx: 68, cy: 47, rx: 8, ry: 9, t: 'Hussain Sagar' },
-    roads: ['M50,10 C90,20 96,90 50,112 C10,100 6,30 50,10', 'M0,74 L100,48', 'M60,0 L72,130', 'M10,40 L96,112'],
-    areas: { 'Secunderabad': [84, 18], 'Begumpet': [68, 29], 'Jubilee Hills': [34, 52], 'Banjara Hills': [50, 62], 'Hitec City': [18, 64], 'Gachibowli': [18, 85], 'Kokapet': [10, 104], 'Old City': [76, 100] },
+  Pune: {
+    river: 'M0,78 C18,70 34,86 52,78 C68,70 82,88 100,80',
+    waterLabel: { t: 'Mula-Mutha', x: 58, y: 84, r: -4 },
+    roads: ['M48,8 C86,18 92,96 50,114 C12,102 8,28 48,8', 'M0,56 L100,50', 'M36,0 L62,130', 'M12,36 L90,108'],
+    areas: { 'Shivajinagar': [46, 24], 'Deccan': [30, 40], 'Camp': [64, 46], 'Koregaon Park': [80, 58], 'Kalyani Nagar': [78, 74], 'Kothrud': [26, 72], 'Baner': [22, 18] },
   },
   London: {
     river: 'M0,80 C15,75 25,88 40,84 C55,80 58,67 70,71 C82,75 86,92 100,88',
@@ -348,7 +349,7 @@ const MEMBERS = [
   { id: 'm2', name: 'Kabir Malhotra', role: 'Climate investor', city: 'Delhi', area: 'Golf Links', tone: 'navy', editions: ['e1', 'e3', 'e6'], visible: true, listed: true, privacy: { building: true, principle: true, proud: false },
     passing: { city: 'London', area: 'Mayfair', until: '18 Oct' },
     building: 'A climate fund that only backs farmers.', principle: 'Do the boring thing well, and for a long time.', proud: 'Walking away from a sale that would have made me rich and the company worse.' },
-  { id: 'm3', name: 'Meher Sethi', role: 'Architect', city: 'Delhi', area: 'Vasant Vihar', tone: 'sand', editions: ['e1', 'e4'], visible: true, listed: true, privacy: allOpen,
+  { id: 'm3', name: 'Meher Sethi', role: 'Architect', city: 'Delhi', area: 'Vasant Vihar', tone: 'sand', editions: ['e1'], visible: true, listed: true, privacy: allOpen,
     building: 'Low-cost housing that people actually want to live in.', principle: "Measure twice. Then ask the person who'll live there.", proud: 'Rebuilding a village school in Kutch with the children drawing the plans.' },
   { id: 'm4', name: 'Arjun Bhatia', role: 'Chef', city: 'Delhi', area: 'Defence Colony', tone: 'ember', editions: ['e6'], visible: true, listed: true, privacy: allOpen,
     building: 'A twelve-cover restaurant with no menu and no sign.', principle: 'Feed people before you ask them anything.', proud: 'My father finally ate at my restaurant and asked for seconds.' },
@@ -365,13 +366,6 @@ const MEMBERS = [
     building: 'Cheap diagnostic kits for rural clinics.', principle: "If it doesn't work in Nandurbar, it doesn't work.", proud: 'Our kits reached 400 clinics before we raised a rupee.' },
   { id: 'm10', name: 'Dev Khanna', role: 'Record label', city: 'Bombay', area: 'Juhu', tone: 'sand', editions: ['e2', 'e8'], visible: true, listed: true, privacy: allOpen,
     building: 'An independent label for Indian classical crossover.', principle: 'Practise in private, perform in public.', proud: 'Getting a sarangi player onto a main stage in Berlin.' },
-  { id: 'm11', name: 'Ananya Reddy', role: 'Vaccine scientist', city: 'Hyderabad', area: 'Jubilee Hills', tone: 'ember', editions: ['e4'], visible: true, listed: true, privacy: allOpen,
-    building: "Vaccines that don't need a cold chain.", principle: 'Patience is a strategy.', proud: 'Our first trial reached children in three states.' },
-  { id: 'm12', name: 'Siddharth Rao', role: 'Software entrepreneur', city: 'Hyderabad', area: 'Banjara Hills', tone: 'night', editions: ['e4', 'e6'], visible: true, listed: true, privacy: allOpen,
-    passing: { city: 'Delhi', area: 'Lodhi Colony', until: '11 Oct' },
-    building: "Software for India's small manufacturers.", principle: 'Answer every customer email yourself for the first five years.', proud: 'Profitable in year two. Still answering the emails.' },
-  { id: 'm13', name: 'Tara Naidu', role: 'Artist', city: 'Hyderabad', area: 'Begumpet', tone: 'brass', editions: ['e4'], visible: true, listed: true, privacy: allOpen,
-    building: "Public art for Hyderabad's old stepwells.", principle: 'Make things that outlast the argument about them.', proud: 'Restoring the Bansilalpet stepwell with the neighbourhood that grew up around it.' },
   { id: 'm14', name: 'James Whitfield', role: 'Magazine editor', city: 'London', area: 'Marylebone', tone: 'paper', editions: ['e3', 'e8'], visible: true, listed: true, privacy: allOpen,
     building: 'A quarterly about the people behind restaurants, not the food.', principle: "Never write about a place you wouldn't go back to.", proud: 'Thirty issues and not one paid review.' },
   { id: 'm15', name: 'Priya Anand', role: 'Human rights lawyer', city: 'London', area: 'Notting Hill', tone: 'oxblood', editions: ['e3'], visible: false, listed: false, privacy: allOpen,
@@ -403,9 +397,6 @@ const EDITIONS = [
   { id: 'e5', no: 'V', city: 'Dubai', venue: 'A rooftop bar in Al Fahidi', date: '15 November 2025', month: 'November', guests: 61, cover: 'cvGlobe', coverAlt: 'A globe, a helmet and an open book, from the letter from the host',
     menu: 'Saffron and cardamom in everything, a date old fashioned, and karak at midnight.',
     note: "Our first night in the Gulf. Leila found the roof, Omar found the lanterns, and the wind tower did exactly what it was built to do. Sixty one of us, nine nationalities, one very long argument about the best biryani that is still unresolved." },
-  { id: 'e4', no: 'IV', city: 'Hyderabad', venue: 'A bar in an old haveli, Banjara Hills', date: '6 September 2025', month: 'September', guests: 64, cover: 'cvArch', coverAlt: 'A gold jharokha arch',
-    menu: 'Irani chai martinis, which should not work, and double ka meetha in very small cups.',
-    note: "The call to prayer came across the rooftops at eight, and the whole room stopped and listened. Tara brought the stepwell crew. Ananya explained vaccine stability with a glass of ice and a candle, and somehow everyone understood." },
   { id: 'e3', no: 'III', city: 'London', venue: 'A basement bar off Marylebone High Street', date: '21 June 2025', month: 'June', guests: 60, cover: null,
     menu: 'English sparkling wine, a feni negroni, and strawberries with black pepper.',
     note: "Longest day of the year and we used all of it. The first time we took the night out of India. Half the room had never met, and by eleven it didn't matter. Priya and Sameer left together to find a night bus and became business partners somewhere on the 453." },
@@ -427,13 +418,6 @@ const POSTS = [
     comments: [{ id: 'c3', by: 'm6', text: 'I have one about a goat. You know the one.' }] },
   { id: 'p3', by: 'house', img: 'dressCode', alt: 'A dress code card: Black tie, crossed out, bandhgala', location: 'Delhi', date: '3 Oct 2026',
     caption: "If you haven't taken the hint. Black tie, or a bandhgala. Just this once.", comments: [] },
-  { id: 'p4', by: 'm11', img: 'invitesOut', alt: 'A cream envelope with a black wax seal', location: 'Jubilee Hills, Hyderabad', date: '1 Oct 2026',
-    caption: "Mine came on Tuesday. If you got one, you already know. If you didn't, check the spam folder before you sulk.",
-    comments: [{ id: 'c4', by: 'm13', text: 'Found mine under a pile of electricity bills. Crisis averted.' }] },
-  { id: 'p5', by: 'house', img: 'dropTitle', alt: 'A name card with the title crossed out, above the house rules for Hyderabad', location: 'Hyderabad', date: '29 Sep 2026',
-    caption: 'The rules for Hyderabad, 17 October. Read the fifth one twice.', comments: [] },
-  { id: 'p6', by: 'm12', img: 'ghosting', alt: 'A guest list with one name left on seen', location: 'Gachibowli, Hyderabad', date: '27 Sep 2026',
-    caption: 'Guest 040, I hope you are reading this. Confirm or decline. It takes four seconds.', comments: [] },
   { id: 'p7', by: 'house', img: 'letter', alt: 'A sealed envelope on velvet: A letter from the host', location: 'Delhi', date: '24 Sep 2026',
     caption: 'A year ago we thought we were starting a dinner. A letter from the host, for everyone who turned up anyway.',
     comments: [{ id: 'c5', by: 'm5', text: 'Read it twice on the metro. Didn\'t cry. Mostly.' }] },
@@ -441,13 +425,9 @@ const POSTS = [
     caption: "Page six. 'You are walking storybooks.' As someone who sells books for a living, I'm taking this personally, and kindly.", comments: [] },
   { id: 'p9', by: 'm9', img: 'nextTrain', alt: "A lit train with its door open: In Bombay, there's always a next train", location: 'Worli, Bombay', date: '19 Sep 2026',
     caption: "In Bombay there's always a next train. Not for this one. Forms close soon, so stop forwarding it and fill it in.", comments: [] },
-  { id: 'p10', by: 'house', img: 'formsOpen', alt: 'A gold jharokha arch in a maroon frame: Forms now open, Hyderabad', location: 'Hyderabad', date: '15 Sep 2026',
-    caption: 'Hyderabad, 17 October. Forms are open. Kindly bring your curiosity.', comments: [] },
   { id: 'p11', by: 'm3', img: 'curiosity', alt: 'A line drawing of an arch and a chandelier in gold on navy', location: 'Vasant Vihar, Delhi', date: '13 Sep 2026',
     caption: "The geometry on this one. Whoever drew it, I would like a word. Also, curiosity as a dress code is the only one I've ever met.",
-    comments: [{ id: 'c6', by: 'm11', text: 'You should see the building it belongs to. Come down for it.' }] },
-  { id: 'p12', by: 'm13', img: 'sunday', alt: "A dark door left ajar: You'll hear about it on Sunday", location: 'Old City, Hyderabad', date: '10 Sep 2026',
-    caption: "You'll hear about it on Sunday. Or you'll be the one telling it. I know which I'd rather.", comments: [] },
+    comments: [] },
   { id: 'p13', by: 'm2', img: 'stillYours', alt: 'Coupe glasses on a dark bar: One of these is still yours', location: 'Golf Links, Delhi', date: '6 Sep 2026',
     caption: 'One of these is still yours. Not for long. Delhi forms close on the 20th.', comments: [] },
   { id: 'p14', by: 'm17', img: 'cloakroom', alt: 'A cloakroom ticket: Leave your title at the door', location: 'Chelsea, London', date: '2 Sep 2026',
@@ -463,13 +443,11 @@ const LIBRARY = ['room', 'wish', 'smallTalk', 'stillYours', 'nextTrain', 'sunday
 
 /* ---------- time capsule ---------- */
 const CAPSULE = [
-  { id: 't1', by: 'm12', city: 'Delhi', area: 'Lodhi Colony', date: 'Fri 9 Oct', from: '4 pm', to: '6 pm', kind: 'A walk', note: 'In town for two days. The Lodhi Garden loop, at whatever pace you like.', requests: [] },
   { id: 't2', by: 'm3', city: 'Delhi', area: 'Hauz Khas', date: 'Sat 10 Oct', from: '8 am', to: '10 am', kind: 'Coffee', note: "Deer Park, then coffee. I'm stuck on a housing project in Gurgaon and could use another brain.", requests: [{ id: 'm1', status: 'approved' }] },
   { id: 't3', by: 'm4', city: 'Delhi', area: 'Defence Colony', date: 'Tue 13 Oct', from: '9 pm', to: '11 pm', kind: 'Dinner', note: "Kitchen's closed on Tuesdays. Cooking for three or four. Come hungry.", requests: [{ id: 'm5', status: 'approved' }] },
   { id: 't4', by: 'm6', city: 'Bombay', area: 'Bandra West', date: 'Sun 11 Oct', from: '7 am', to: '9 am', kind: 'A walk', note: 'Bandstand to Carter Road and back. Slow pace, good conversation.', requests: [] },
   { id: 't5', by: 'm9', city: 'Bombay', area: 'Worli', date: 'Wed 14 Oct', from: '6 pm', to: '8 pm', kind: 'A brainstorm', note: 'Working out how to price kits for clinics that pay in instalments. Spreadsheets optional.', requests: [] },
   { id: 't6', by: 'm17', city: 'Bombay', area: 'Kala Ghoda', date: 'Fri 16 Oct', from: '11 am', to: '1 pm', kind: 'Coffee', note: "Here until the 20th, seeing studios. Tell me who I'm missing.", requests: [] },
-  { id: 't7', by: 'm11', city: 'Hyderabad', area: 'Jubilee Hills', date: 'Sat 10 Oct', from: '11 am', to: '1 pm', kind: 'Coffee', note: 'A slow Saturday. Happy to talk about anything except vaccines.', requests: [] },
   { id: 't8', by: 'm14', city: 'London', area: 'Marylebone', date: 'Thu 15 Oct', from: '8 am', to: '9 am', kind: 'Coffee', note: "Usual spot on the High Street. I'll have read the papers so you don't have to.", requests: [] },
   { id: 't9', by: 'm2', city: 'London', area: 'Mayfair', date: 'Mon 12 Oct', from: '7 pm', to: '10 pm', kind: 'Dinner', note: 'In London until the 18th. Would love a proper dinner with whoever is around.', requests: [{ id: 'm16', status: 'approved' }] },
   { id: 't10', by: 'm18', city: 'Dubai', area: 'Al Quoz', date: 'Fri 9 Oct', from: '5 pm', to: '7 pm', kind: 'A walk', note: "Walking the new street at golden hour. Tell me what's wrong with it.", requests: [] },
@@ -485,8 +463,6 @@ const HANGOUTS = [
     desc: "The ovens open at six. We'll go at eight, like civilised people." },
   { id: 'h4', by: 'm17', title: 'A quiet walk through the new show', city: 'London', area: 'Chelsea', date: 'Wed 21 Oct', time: '6:30 pm', cap: 10, going: ['m17', 'm14', 'm16', 'm5'], requests: [],
     desc: 'Before it opens to anyone else. Wine, the artists on a video call from Lahore, and no speeches.' },
-  { id: 'h5', by: 'm13', title: 'Stepwell clean-up, then chai', city: 'Hyderabad', area: 'Old City', date: 'Sun 18 Oct', time: '7 am', cap: 12, going: ['m13', 'm11'], requests: [],
-    desc: "Two hours of work you can feel in your shoulders, then the best chai in the city. Wear shoes you don't love." },
   { id: 'h6', by: 'm7', title: 'Builders who are not from Bombay', city: 'Bombay', area: 'Malabar Hill', date: 'Thu 22 Oct', time: '7:30 pm', cap: 6, going: ['m7', 'm6', 'm8', 'm9', 'm10', 'm17'], requests: [],
     desc: "Dinner at home for six people who moved here to build something. Bring one problem you haven't solved." },
 ];
@@ -501,7 +477,6 @@ const PICKS = [
   { id: 's6', by: 'm5', track: 'Aaj Jaane Ki Zid Na Karo', artist: 'Farida Khanum', note: "My grandmother's favourite. Now mine." },
   { id: 's7', by: 'm17', track: 'Nuages', artist: 'Django Reinhardt', note: "Track one at every opening I've ever done." },
   { id: 's8', by: 'm16', track: 'Avril 14th', artist: 'Aphex Twin', note: 'For writing code at two in the morning.' },
-  { id: 's9', by: 'm13', track: 'Pasoori', artist: 'Ali Sethi, Shae Gill', note: 'On repeat in the studio since 2022. No regrets.' },
   { id: 's10', by: 'm18', track: 'Ya Rayah', artist: 'Rachid Taha', note: 'Every taxi in Dubai should be legally required to play this.' },
   { id: 's11', by: 'm2', track: 'Blue in Green', artist: 'Miles Davis', note: 'Sunday mornings, before the phone comes on.' },
 ];
@@ -750,7 +725,7 @@ function Login({ onLogin, toast }) {
         <div className="mt-auto pt-10">
           <div className="w-full h-[1px]" style={{ background: 'var(--line)' }} />
           <p className="faint t-sm leading-relaxed mt-6 max-w-[36ch]">Only people who have been to a paid Big Dinner can come in. If you have, you're already on the list.</p>
-          <div className="label faint mt-6">Delhi &nbsp; Bombay &nbsp; Hyderabad &nbsp; London &nbsp; Dubai</div>
+          <div className="label faint mt-6">Delhi &nbsp; Bombay &nbsp; Pune &nbsp; London &nbsp; Dubai</div>
           <p className="display italic faint text-center mt-8" style={{ fontSize: 13, letterSpacing: '.04em' }} data-testid="credit-login">Architected by <span style={{ color: 'var(--gold)' }}>Nair &amp; Sahani</span></p>
         </div>
         </div>
@@ -1941,8 +1916,8 @@ const CHEST = [
   { t: 'Early word on the next edition', r: 'Epic', fx: { perk: 'Early word on the next edition' } }, { t: 'A plus-one invitation for one hangout', r: 'Legendary', fx: { perk: 'Plus-one invitation' } },
 ];
 const BOARD = [
-  ['m1', 1240, 'Delhi'], ['m4', 1105, 'Delhi'], ['m7', 980, 'Delhi'], ['m14', 1320, 'London'], ['m9', 760, 'Bombay'], ['m2', 690, 'Delhi'], ['m12', 640, 'Delhi'],
-  ['m5', 590, 'Delhi'], ['m17', 1010, 'London'], ['m13', 450, 'Bombay'], ['m3', 870, 'Bombay'], ['m6', 380, 'Delhi'], ['m8', 300, 'Bombay'],
+  ['m1', 1240, 'Delhi'], ['m4', 1105, 'Delhi'], ['m7', 980, 'Delhi'], ['m14', 1320, 'London'], ['m9', 760, 'Bombay'], ['m2', 690, 'Delhi'],
+  ['m5', 590, 'Delhi'], ['m17', 1010, 'London'], ['m3', 870, 'Bombay'], ['m6', 380, 'Delhi'], ['m8', 300, 'Bombay'],
 ];
 const G_KEY = 'tbd-game-v1';
 const seedGame = () => {
@@ -2272,9 +2247,9 @@ function GameOverlay() {
    Prototype: your own mic is real (getUserMedia + analyser drives your pulse).
    Other voices are simulated. Real multi-member audio needs a media backend later (LiveKit or a WebRTC SFU). */
 const VOICE_SEED = [
-  { id: 'vr1', name: 'Hospitality after midnight', host: 'm1', access: 'open', status: 'live', speakers: ['m1', 'm4', 'm7'], listeners: ['m2', 'm5', 'm9', 'm12', 'm13', 'm14', 'm3', 'm6'], count: 48, topic: 'What keeps a room warm at 2 am.' },
-  { id: 'vr2', name: 'What we are reading this Diwali', host: 'm14', access: 'open', status: 'live', speakers: ['m14', 'm17'], listeners: ['m8', 'm2', 'm12', 'm5'], count: 23, topic: 'One book each. No spoilers past chapter three.' },
-  { id: 'vr3', name: 'Small rooms, big ideas', host: 'm9', access: 'invite', status: 'live', speakers: ['m9', 'm3'], listeners: ['m13', 'm6'], count: 12, topic: 'Invite only. You are on the list.' },
+  { id: 'vr1', name: 'Hospitality after midnight', host: 'm1', access: 'open', status: 'live', speakers: ['m1', 'm4', 'm7'], listeners: ['m2', 'm5', 'm9', 'm14', 'm3', 'm6'], count: 48, topic: 'What keeps a room warm at 2 am.' },
+  { id: 'vr2', name: 'What we are reading this Diwali', host: 'm14', access: 'open', status: 'live', speakers: ['m14', 'm17'], listeners: ['m8', 'm2', 'm5'], count: 23, topic: 'One book each. No spoilers past chapter three.' },
+  { id: 'vr3', name: 'Small rooms, big ideas', host: 'm9', access: 'invite', status: 'live', speakers: ['m9', 'm3'], listeners: ['m6'], count: 12, topic: 'Invite only. You are on the list.' },
   { id: 'vr4', name: 'Records from the night', host: 'm3', access: 'open', status: 'scheduled', when: 'Sun 8 Nov · 7 pm', speakers: ['m3'], listeners: [], count: 0, interested: 31, topic: 'Bring the song you heard and could not name.' },
   { id: 'vr5', name: 'Diwali stories, told badly', host: 'm4', access: 'open', status: 'scheduled', when: 'Thu 12 Nov · 9 pm', speakers: ['m4'], listeners: [], count: 0, interested: 19, topic: 'Five minutes each. Embellishment encouraged.' },
 ];
@@ -2288,7 +2263,7 @@ function useVoiceRooms(toast, award) {
   const create = ({ name, access, when }) => {
     const id = 'vr' + Date.now();
     const live = !when;
-    setRooms((rs) => [{ id, name, host: 'me', access, status: live ? 'live' : 'scheduled', when, speakers: ['me'], listeners: live ? ['m2', 'm5', 'm12', 'm9'] : [], count: live ? 5 : 0, interested: 0, topic: access === 'invite' ? 'Invite only.' : 'Open to every member.' }, ...rs]);
+    setRooms((rs) => [{ id, name, host: 'me', access, status: live ? 'live' : 'scheduled', when, speakers: ['me'], listeners: live ? ['m2', 'm5', 'm9'] : [], count: live ? 5 : 0, interested: 0, topic: access === 'invite' ? 'Invite only.' : 'Open to every member.' }, ...rs]);
     if (live) { award('voiceHost'); } else toast(`Scheduled for ${when}. Members can ask to be reminded.`);
     return id;
   };
