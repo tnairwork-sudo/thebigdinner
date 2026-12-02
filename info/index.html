@@ -95,6 +95,132 @@
     object-fit: contain;
     background: #081610;
   }
+  .attention-tickets {
+    flex: 0 0 auto;
+    width: min(100%, 26rem);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .attention-ticket {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 76px;
+    margin: 0;
+    padding: 15px 56px;
+    overflow: hidden;
+    border: 1px solid rgba(198, 163, 106, 0.82);
+    border-radius: 12px;
+    background-color: #12261c;
+    background-image: linear-gradient(180deg, rgba(247, 242, 232, 0.09), rgba(247, 242, 232, 0) 46%);
+    box-shadow:
+      inset 0 0 0 1px rgba(247, 242, 232, 0.28),
+      0 10px 22px rgba(4, 12, 8, 0.22);
+    color: var(--ivory);
+    font-family: var(--serif);
+    font-weight: 500;
+    font-style: italic;
+    font-size: clamp(1.08rem, 1.01rem + 0.28vw, 1.22rem);
+    line-height: 1.22;
+    letter-spacing: 0.012em;
+    text-align: center;
+    text-decoration: none;
+    text-wrap: balance;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    transition: transform 160ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  }
+  .attention-ticket-mark {
+    position: absolute;
+    z-index: 1;
+    left: 14px;
+    top: 50%;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255, 220, 204, 0.48), rgba(255, 220, 204, 0) 38%),
+      radial-gradient(circle at 50% 58%, #e23b4c 0%, #9c1226 70%, #6a0c18 100%);
+    box-shadow:
+      0 0 0 1px rgba(198, 163, 106, 0.92),
+      inset 0 0 0 2px rgba(74, 8, 16, 0.45),
+      inset 0 1px 1px rgba(255, 232, 214, 0.4);
+    transition: box-shadow 180ms ease;
+  }
+  .attention-ticket-mark::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    background: var(--ivory);
+    transform: translate(-50%, -50%) rotate(45deg);
+    transition: transform 180ms ease;
+  }
+  .attention-ticket-label {
+    position: relative;
+    z-index: 1;
+  }
+  .attention-ticket::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: -30% -45%;
+    background: linear-gradient(102deg, transparent 40%, rgba(247, 242, 232, 0.2) 50%, transparent 60%);
+    transform: translateX(-58%);
+    pointer-events: none;
+  }
+  .attention-ticket:hover,
+  .attention-ticket:focus-visible {
+    border-color: rgba(247, 242, 232, 0.9);
+    box-shadow:
+      inset 0 0 0 1px rgba(198, 163, 106, 0.72),
+      0 14px 28px rgba(4, 12, 8, 0.3);
+  }
+  .attention-ticket:focus-visible {
+    outline: 2px solid var(--lacquer);
+    outline-offset: 3px;
+  }
+  .attention-ticket:active {
+    transform: translateY(2px) scale(0.985);
+    box-shadow:
+      inset 0 2px 8px rgba(4, 12, 8, 0.46),
+      inset 0 0 0 1px rgba(198, 163, 106, 0.9);
+  }
+  .attention-ticket:active .attention-ticket-mark {
+    box-shadow:
+      0 0 0 1px rgba(247, 242, 232, 0.92),
+      0 0 0 5px rgba(198, 163, 106, 0.32),
+      inset 0 0 0 2px rgba(74, 8, 16, 0.4);
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .attention-ticket:hover::after,
+    .attention-ticket:focus-visible::after {
+      animation: attention-sheen 1.05s ease;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .attention-ticket:active::after {
+      animation: attention-sheen 0.7s ease;
+    }
+    .attention-ticket:active .attention-ticket-mark::before {
+      transform: translate(-50%, -50%) rotate(0deg) scale(0.82);
+    }
+  }
+  @keyframes attention-sheen {
+    from { transform: translateX(-58%); }
+    to { transform: translateX(58%); }
+  }
   @media (min-width: 760px) {
     .attention {
       padding:
@@ -105,7 +231,18 @@
     .attention-lead { max-width: 13em; }
     .attention-support { max-width: 22em; }
     .attention .attention-action,
+    .attention-tickets,
     .attention-film { width: min(100%, 28rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .attention-ticket,
+    .attention-ticket::after,
+    .attention-ticket-mark,
+    .attention-ticket-mark::before {
+      animation: none;
+      transition: none;
+    }
+    .attention-ticket:active { transform: none; }
   }
 </style>
 </head>
@@ -116,7 +253,16 @@
     <h1 class="attention-lead">Your <em>undivided attention</em>.</h1>
     <p class="attention-support">By the end, you will understand what we are doing, and why we are doing it.</p>
   </div>
-  <a class="community-btn invite-btn-lg attention-action" href="https://chat.whatsapp.com/LegheubyQ4JIOW3Tu0Rpbq" target="_blank" rel="noopener noreferrer">Join the Announcement Group</a>
+  <div class="attention-tickets">
+    <a class="attention-ticket" href="https://chat.whatsapp.com/LegheubyQ4JIOW3Tu0Rpbq" target="_blank" rel="noopener noreferrer">
+      <span class="attention-ticket-mark" aria-hidden="true"></span>
+      <span class="attention-ticket-label">Join the Announcement Group</span>
+    </a>
+    <button class="attention-ticket js-open-invite" type="button">
+      <span class="attention-ticket-mark" aria-hidden="true"></span>
+      <span class="attention-ticket-label">Request an Invitation for The Big Dinner.</span>
+    </button>
+  </div>
   <div class="attention-film">
     <video controls playsinline preload="metadata" poster="/assets/film/explainer-poster.jpg" width="1080" height="1920" aria-label="The Big Dinner">
       <source src="/assets/film/explainer.mp4" type="video/mp4">
