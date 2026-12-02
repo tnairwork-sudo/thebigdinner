@@ -95,6 +95,74 @@
     object-fit: contain;
     background: #081610;
   }
+  .attention-tickets {
+    flex: 0 0 auto;
+    width: min(100%, 26rem);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .attention-ticket {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 56px;
+    margin: 0;
+    padding: 10px 28px;
+    border: 1px solid #C92D3E;
+    border-radius: 0;
+    background: #C92D3E;
+    color: var(--ivory);
+    font-family: var(--serif);
+    font-weight: 500;
+    font-style: normal;
+    font-size: 0.94rem;
+    font-variant: small-caps;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.16em;
+    line-height: 1.25;
+    text-transform: lowercase;
+    text-align: center;
+    text-decoration: none;
+    text-wrap: balance;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    transition: border-color 800ms ease, background-color 800ms ease, color 800ms ease;
+  }
+  .attention-ticket::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(247, 242, 232, 0.78);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 800ms ease;
+  }
+  .attention-ticket:hover,
+  .attention-ticket:focus-visible {
+    border-color: #B52937;
+    background-color: #B52937;
+    color: var(--ivory);
+  }
+  .attention-ticket:hover::before,
+  .attention-ticket:focus-visible::before,
+  .attention-ticket:active::before {
+    opacity: 1;
+  }
+  .attention-ticket:focus-visible {
+    outline: 1px solid var(--ivory);
+    outline-offset: 4px;
+  }
+  .attention-ticket:active {
+    background-color: #B52937;
+    border-color: #B52937;
+  }
   @media (min-width: 760px) {
     .attention {
       padding:
@@ -105,7 +173,23 @@
     .attention-lead { max-width: 13em; }
     .attention-support { max-width: 22em; }
     .attention .attention-action,
+    .attention-tickets,
     .attention-film { width: min(100%, 28rem); }
+  }
+  @media (max-width: 380px) {
+    .attention-ticket {
+      font-size: 0.86rem;
+      letter-spacing: 0.11em;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .attention-ticket,
+    .attention-ticket::before {
+      animation: none;
+      transition: none;
+    }
   }
 </style>
 </head>
@@ -116,7 +200,10 @@
     <h1 class="attention-lead">Your <em>undivided attention</em>.</h1>
     <p class="attention-support">By the end, you will understand what we are doing, and why we are doing it.</p>
   </div>
-  <a class="community-btn invite-btn-lg attention-action" href="https://chat.whatsapp.com/LegheubyQ4JIOW3Tu0Rpbq" target="_blank" rel="noopener noreferrer">Join the Announcement Group</a>
+  <div class="attention-tickets">
+    <a class="attention-ticket" href="https://chat.whatsapp.com/LegheubyQ4JIOW3Tu0Rpbq" target="_blank" rel="noopener noreferrer">Join the Announcement Group</a>
+    <button class="attention-ticket js-open-invite" type="button">Request an Invitation for The Big Dinner.</button>
+  </div>
   <div class="attention-film">
     <video controls playsinline preload="metadata" poster="/assets/film/explainer-poster.jpg" width="1080" height="1920" aria-label="The Big Dinner">
       <source src="/assets/film/explainer.mp4" type="video/mp4">

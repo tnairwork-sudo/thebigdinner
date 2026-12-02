@@ -1,13 +1,36 @@
 {
-  "headers": [
+  "redirects": [
     {
       "source": "/14bbe1d23155a15a491f385c",
+      "destination": "/info",
+      "permanent": true
+    },
+    {
+      "source": "/14bbe1d23155a15a491f385c/",
+      "destination": "/info",
+      "permanent": true
+    },
+    {
+      "source": "/14bbe1d23155a15a491f385c/index.html",
+      "destination": "/info",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/info",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex" }
       ]
     },
     {
-      "source": "/14bbe1d23155a15a491f385c/(.*)",
+      "source": "/info/",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/info/(.*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex" }
       ]
