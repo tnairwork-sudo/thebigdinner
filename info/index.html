@@ -66,20 +66,10 @@
     color: var(--ink-soft);
     text-wrap: balance;
   }
-  .attention .attention-action {
-    flex: 0 0 auto;
-    width: min(100%, 26rem);
-    min-height: 56px;
-    margin: 0;
-    padding: var(--s0) var(--s1);
-    white-space: normal;
-    text-wrap: balance;
-    line-height: 1.25;
-  }
   .attention-film {
     flex: 0 0 auto;
     width: min(100%, 26rem);
-    margin: var(--s1) 0;
+    margin: var(--s1) 0 0;
     border: 1px solid var(--lacquer);
     border-radius: var(--r-lg);
     overflow: hidden;
@@ -172,7 +162,6 @@
     }
     .attention-lead { max-width: 13em; }
     .attention-support { max-width: 22em; }
-    .attention .attention-action,
     .attention-tickets,
     .attention-film { width: min(100%, 28rem); }
   }
@@ -197,7 +186,7 @@
 <main class="attention" id="content">
   <p class="wordmark">The Big Dinner</p>
   <div class="attention-copy">
-    <h1 class="attention-lead">Your <em>undivided attention</em>.</h1>
+    <h1 class="attention-lead">We need your <em>undivided attention</em>.</h1>
     <p class="attention-support">By the end, you will understand what we are doing, and why we are doing it.</p>
   </div>
   <div class="attention-tickets">
@@ -209,7 +198,6 @@
       <source src="/assets/film/explainer.mp4" type="video/mp4">
     </video>
   </div>
-  <button class="invite-btn invite-btn-lg js-open-invite attention-action" type="button">Request an Invitation for The Big Dinner.</button>
 </main>
 
 <div id="cityOverlay" class="overlay" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
