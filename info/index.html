@@ -113,10 +113,10 @@
     min-height: 56px;
     margin: 0;
     padding: 10px 28px;
-    border: 1px solid var(--lacquer);
+    border: 1px solid #C92D3E;
     border-radius: 0;
-    background: transparent;
-    color: var(--lacquer);
+    background: #C92D3E;
+    color: var(--ivory);
     font-family: var(--serif);
     font-weight: 500;
     font-style: normal;
@@ -139,16 +139,16 @@
     content: "";
     position: absolute;
     inset: 4px;
-    border: 1px solid var(--lacquer);
+    border: 1px solid rgba(247, 242, 232, 0.78);
     opacity: 0;
     pointer-events: none;
     transition: opacity 800ms ease;
   }
   .attention-ticket:hover,
   .attention-ticket:focus-visible {
-    border-color: var(--lacquer);
-    background-color: rgba(248, 56, 76, 0.08);
-    color: var(--lacquer);
+    border-color: #B52937;
+    background-color: #B52937;
+    color: var(--ivory);
   }
   .attention-ticket:hover::before,
   .attention-ticket:focus-visible::before,
@@ -156,12 +156,12 @@
     opacity: 1;
   }
   .attention-ticket:focus-visible {
-    outline: 1px solid var(--lacquer);
+    outline: 1px solid var(--ivory);
     outline-offset: 4px;
   }
   .attention-ticket:active {
-    background-color: rgba(248, 56, 76, 0.14);
-    border-color: var(--lacquer);
+    background-color: #B52937;
+    border-color: #B52937;
   }
   @media (min-width: 760px) {
     .attention {
