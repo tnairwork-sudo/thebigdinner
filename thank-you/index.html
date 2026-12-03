@@ -38,7 +38,9 @@ fbq('track', 'PageView');
 </main>
 <script>
 (function () {
-  var eventId = typeof window.tbdLeadEventId === "function" ? window.tbdLeadEventId() : "";
+  var params = new URLSearchParams(location.search);
+  var fromUrl = params.get("eid") || "";
+  var eventId = fromUrl || (typeof window.tbdLeadEventId === "function" ? window.tbdLeadEventId() : "");
   var city = typeof window.tbdLeadCity === "function" ? window.tbdLeadCity() : "";
   if (typeof window.fbq !== "function" || !eventId) return;
   var data = {};

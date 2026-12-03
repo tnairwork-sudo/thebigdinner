@@ -33,23 +33,220 @@
 }
 
 .form-slot {
-  width: min(760px, 100%);
+  width: min(40rem, 100%);
   margin-top: var(--s1);
-  flex: 1 0 auto;
-  min-height: 640px;
-  height: calc(100svh - 15rem);
-  border: 1px solid var(--line);
-  background: var(--ivory);
+  text-align: left;
 }
 
 .form-slot[hidden] { display: none; }
 
-.form-slot iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
+.invite-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.form-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ivory);
+}
+
+.form-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.invite-form [hidden] {
+  display: none !important;
+}
+
+.form-step p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--ivory);
+}
+
+.q {
+  margin: 0;
+  padding: 0;
   border: 0;
-  background: var(--ivory);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s0);
+}
+
+.q legend {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+}
+
+.q-title {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ivory);
+}
+
+.q-hint,
+.q-required {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.q-required {
+  color: #F7F2E8;
+  font-size: 0.78rem;
+  font-variant: small-caps;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+}
+
+.q input[type="text"],
+.q input[type="date"],
+.q input[type="time"],
+.q textarea,
+.q select {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 56px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(247, 242, 232, 0.45);
+  border-radius: 0;
+  background: #F7F2E8;
+  color: #102C1F;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.q textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.q select {
+  appearance: none;
+}
+
+.q input:focus-visible,
+.q textarea:focus-visible,
+.q select:focus-visible {
+  outline: 2px solid #C92D3E;
+  outline-offset: 2px;
+}
+
+.q-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.q-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid rgba(247, 242, 232, 0.28);
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.q-option input {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  margin: 2px 0 0;
+  accent-color: #C92D3E;
+}
+
+.q.is-invalid input[type="text"],
+.q.is-invalid textarea,
+.q.is-invalid select,
+.q.is-invalid .q-option {
+  border-color: #C92D3E;
+}
+
+.q-error,
+.form-status {
+  margin: 0;
+  color: #F7F2E8;
+  background: #C92D3E;
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.4;
+  padding: 8px 12px;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s0);
+  margin-top: var(--s0);
+}
+
+.form-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  min-width: 160px;
+  padding: 12px 28px;
+  border: 1px solid #C92D3E;
+  border-radius: 0;
+  background: #C92D3E;
+  color: #F7F2E8;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 0.94rem;
+  font-variant: small-caps;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: lowercase;
+  cursor: pointer;
+}
+
+.form-btn:focus-visible {
+  outline: 2px solid #F7F2E8;
+  outline-offset: 3px;
+}
+
+.form-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.form-btn-line {
+  background: transparent;
+  color: #F7F2E8;
+  border-color: rgba(247, 242, 232, 0.55);
+}
+
+.form-step > .form-btn {
+  align-self: center;
+  width: min(100%, 22rem);
 }
 
 .city-list {
@@ -67,11 +264,11 @@
   .invite-page .headline {
     font-size: clamp(1.85rem, 8vw, 2.6rem);
   }
-  .form-slot {
-    min-height: 720px;
-    height: auto;
+  .form-actions {
+    flex-direction: column;
   }
-  .form-slot iframe {
-    height: 720px;
+  .form-btn,
+  .form-step > .form-btn {
+    width: 100%;
   }
 }
