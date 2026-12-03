@@ -181,6 +181,23 @@
     }
   }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '877778778734446');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=877778778734446&ev=PageView&noscript=1" alt="" /></noscript>
+<!-- End Meta Pixel Code -->
+<script src="/attribution.js"></script>
+<script src="/pixel.js" defer></script>
 </head>
 <body>
 <main class="attention" id="content">
@@ -243,7 +260,7 @@
     <p class="overlay-note">Answer honestly. That is the only criterion that matters.</p>
     <div class="overlay-actions">
       <button class="btn-line" id="applyBack" type="button">Back</button>
-      <a id="formLink" class="btn" href="#" target="_blank" rel="noopener noreferrer">Open the Form</a>
+      <a id="formLink" class="btn" href="#">Open the Form</a>
     </div>
   </div>
 </div>
@@ -293,14 +310,14 @@
   var returnFocus = null;
 
   var cityForms = {
-    delhi: "https://forms.gle/zVchUBLogxfGeH5g6",
-    bombay: "https://forms.gle/Am7Z96A1Ur1ZHF2X6",
+    delhi: "/apply/delhi",
+    bombay: "/apply/bombay",
     london: "https://docs.google.com/forms/d/e/1FAIpQLSdZrsP5Gd6toGWuQ10uEYVDx4f6BnMFgIyjZlvAX9X7suuwQA/viewform",
-    bengaluru: "https://docs.google.com/forms/d/e/1FAIpQLSeOmRzh8oDVehdVauDcbmUsJTYla-mTBYo_91mjRAtQsW8XYw/viewform?usp=send_form",
-    hyderabad: "https://forms.gle/maV5MoNA5wGTWkjZ9",
-    pune: "https://forms.gle/kmytu8kWLQKz9DLH8",
-    dubai: "https://forms.gle/59dfvTV3jtLq1ws26",
-    gurgaon: "https://forms.gle/crgWDVsHNKjjUZ336"
+    bengaluru: "/apply/bengaluru",
+    hyderabad: "/apply/hyderabad",
+    pune: "/apply/pune",
+    dubai: "/apply/dubai",
+    gurgaon: "/apply/gurgaon"
   };
 
   var formNotice = document.getElementById("formNotice");
@@ -357,11 +374,30 @@
     overlay.setAttribute("aria-labelledby", "overlayTitle");
   }
 
+  function isSiteApplyUrl(url) {
+    try {
+      var parsed = new URL(url, location.href);
+      return parsed.origin === location.origin && parsed.pathname.indexOf("/apply/") === 0;
+    } catch (err) {
+      return false;
+    }
+  }
+
   function showApplyStep() {
     var select = document.getElementById("citySelect");
     var option = select.options[select.selectedIndex];
     document.getElementById("selectedCityDisplay").textContent = option ? option.text : "";
-    document.getElementById("formLink").setAttribute("href", cityForms[select.value]);
+    var formHref = cityForms[select.value];
+    var link = document.getElementById("formLink");
+    if (isSiteApplyUrl(formHref) && window.tbdDecorateUrl) formHref = window.tbdDecorateUrl(formHref);
+    link.setAttribute("href", formHref);
+    if (isSiteApplyUrl(formHref)) {
+      link.removeAttribute("target");
+      link.removeAttribute("rel");
+    } else {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+    }
     document.getElementById("pickerCity").hidden = true;
     document.getElementById("pickerApply").hidden = false;
     overlay.setAttribute("aria-labelledby", "applyTitle");
@@ -527,6 +563,7 @@
     if (!url || url === "#") return false;
     var parsed;
     try { parsed = new URL(url, location.href); } catch (err) { return false; }
+    if (parsed.origin === location.origin && parsed.pathname.indexOf("/apply/") === 0) return true;
     var host = parsed.hostname;
     if (host === "forms.gle" || host === "www.forms.gle") return true;
     if (host === "docs.google.com" || host === "forms.google.com") {
@@ -615,7 +652,12 @@
     if (!pendingFormUrl) return;
     var url = pendingFormUrl;
     trackFormContinue(pendingCity);
-    window.open(url, "_blank", "noopener,noreferrer");
+    if (isSiteApplyUrl(url)) {
+      if (window.tbdDecorateUrl) url = window.tbdDecorateUrl(url);
+      window.location.assign(url);
+    } else {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
     hideFormNotice();
     resetNoticeGate();
     setLocked(null);

@@ -1,0 +1,77 @@
+.invite-page {
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding:
+    max(var(--s2), env(safe-area-inset-top))
+    max(var(--s1), env(safe-area-inset-right))
+    max(var(--s2), env(safe-area-inset-bottom))
+    max(var(--s1), env(safe-area-inset-left));
+}
+
+.invite-page .wordmark {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0 0 var(--s1);
+}
+
+.invite-page .headline {
+  max-width: 16em;
+  text-wrap: balance;
+}
+
+.invite-page .label {
+  margin-top: var(--s0);
+}
+
+.invite-page .lede {
+  max-width: 28em;
+  margin: var(--s0) auto 0;
+  color: var(--ink-soft);
+}
+
+.form-slot {
+  width: min(760px, 100%);
+  margin-top: var(--s1);
+  flex: 1 0 auto;
+  min-height: 640px;
+  height: calc(100svh - 15rem);
+  border: 1px solid var(--line);
+  background: var(--ivory);
+}
+
+.form-slot[hidden] { display: none; }
+
+.form-slot iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--ivory);
+}
+
+.city-list {
+  width: min(420px, 100%);
+  margin-top: var(--s1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s0);
+}
+
+.city-list[hidden] { display: none; }
+
+@media (max-width: 759px) {
+  .invite-page .headline {
+    font-size: clamp(1.85rem, 8vw, 2.6rem);
+  }
+  .form-slot {
+    min-height: 720px;
+    height: auto;
+  }
+  .form-slot iframe {
+    height: 720px;
+  }
+}

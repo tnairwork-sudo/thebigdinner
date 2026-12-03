@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#102C1F">
+<meta name="color-scheme" content="dark">
+<title>Received · The Big Dinner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/apply/apply.css">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '877778778734446');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=877778778734446&ev=PageView&noscript=1" alt="" /></noscript>
+<!-- End Meta Pixel Code -->
+<script src="/attribution.js"></script>
+<script src="/pixel.js" defer></script>
+</head>
+<body class="theme-dark">
+<main class="invite-page" id="content">
+  <p class="wordmark">The Big Dinner</p>
+  <h1 class="headline">Received.</h1>
+  <p class="lede">Your interest is noted. Those selected are contacted directly.</p>
+</main>
+<script>
+(function () {
+  var eventId = typeof window.tbdLeadEventId === "function" ? window.tbdLeadEventId() : "";
+  var city = typeof window.tbdLeadCity === "function" ? window.tbdLeadCity() : "";
+  if (typeof window.fbq !== "function" || !eventId) return;
+  var data = {};
+  if (city) data.content_name = city;
+  window.fbq("track", "Lead", data, { eventID: eventId });
+})();
+</script>
+</body>
+</html>
