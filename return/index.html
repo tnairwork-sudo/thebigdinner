@@ -39,8 +39,8 @@ fbq('track', 'PageView');
   <ol class="return-path" aria-label="Progress">
     <li data-stamp="city"><span>City</span></li>
     <li data-stamp="evening"><span>Evening</span></li>
-    <li data-stamp="answer"><span>Answer</span></li>
     <li data-stamp="name" hidden><span>Name</span></li>
+    <li data-stamp="answer" hidden><span>Answer</span></li>
     <li data-stamp="number" hidden><span>Number</span></li>
     <li data-stamp="list" hidden><span>List</span></li>
   </ol>
@@ -79,13 +79,13 @@ fbq('track', 'PageView');
     </section>
 
     <section class="return-screen" data-screen="attend" hidden>
-      <h1 class="return-ask">Would you like to attend?</h1>
+      <h1 class="return-ask" id="attendAsk">Would you like to attend?</h1>
       <div class="return-actions is-choice">
         <button class="btn" type="button" id="answerYes">Yes</button>
         <button class="return-no" type="button" id="answerNo">No</button>
       </div>
       <p class="return-error" id="attendError" role="alert" hidden></p>
-      <button class="return-back" type="button" data-back="evening">Back</button>
+      <button class="return-back" type="button" data-back="name">Back</button>
     </section>
 
     <form class="return-screen" id="nameForm" data-screen="name" novalidate hidden>

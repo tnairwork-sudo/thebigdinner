@@ -61,25 +61,31 @@
 
   function updatePath() {
     var screen = state.screen;
-    var late = {
-      name: true, phone: true, noted: true, alright: true,
-      list: true, kept: true, removed: true
+    var afterName = {
+      name: true, attend: true, phone: true, alright: true,
+      list: true, noted: true, kept: true, removed: true
+    };
+    var afterAnswer = {
+      attend: true, phone: true, alright: true,
+      list: true, noted: true, kept: true, removed: true
     };
     var plan = {
       city: { now: "city", done: [] },
       evening: { now: "evening", done: ["city"] },
-      attend: { now: "answer", done: ["city", "evening"] },
-      alright: { now: "", done: ["city", "evening", "answer"] },
-      name: { now: "name", done: ["city", "evening", "answer"] },
-      phone: { now: "number", done: ["city", "evening", "answer", "name"] },
-      list: { now: "list", done: ["city", "evening", "answer", "name", "number"] },
-      noted: { now: "", done: ["city", "evening", "answer", "name", "number"] },
-      kept: { now: "", done: ["city", "evening", "answer", "name", "number", "list"] },
-      removed: { now: "", done: ["city", "evening", "answer", "name", "number", "list"] }
+      name: { now: "name", done: ["city", "evening"] },
+      attend: { now: "answer", done: ["city", "evening", "name"] },
+      alright: { now: "", done: ["city", "evening", "name", "answer"] },
+      phone: { now: "number", done: ["city", "evening", "name", "answer"] },
+      list: { now: "list", done: ["city", "evening", "name", "answer", "number"] },
+      noted: { now: "", done: ["city", "evening", "name", "answer", "number"] },
+      kept: { now: "", done: ["city", "evening", "name", "answer", "number", "list"] },
+      removed: { now: "", done: ["city", "evening", "name", "answer", "number", "list"] }
     }[screen] || { now: "", done: [] };
     document.querySelectorAll(".return-path li").forEach(function (li) {
       var key = li.getAttribute("data-stamp");
-      if (key === "name" || key === "number") li.hidden = !late[screen];
+      if (key === "name") li.hidden = !afterName[screen] && screen !== "evening";
+      if (key === "answer") li.hidden = !afterName[screen];
+      if (key === "number") li.hidden = !afterAnswer[screen];
       if (key === "list") li.hidden = state.path !== "no";
       var done = plan.done.indexOf(key) !== -1;
       var now = plan.now === key;
@@ -109,10 +115,8 @@
       where.classList.remove("is-waiting");
     }
     var naming = state.screen === "name";
-    var showName = naming || !!state.name;
-    if (state.screen === "evening" || state.screen === "attend" || state.screen === "alright" || state.screen === "city") {
-      showName = false;
-    }
+    var showName = naming || (!!state.name && state.screen !== "city");
+    if (state.screen === "evening" && !state.name) showName = false;
     who.hidden = !showName;
     if (naming) {
       var typed = liveName();
@@ -147,6 +151,9 @@
     if (screen === "evening") {
       var city = logic.cityBySlug(state.slug);
       document.getElementById("eveningAsk").textContent = city ? logic.eveningLine(city) : "";
+    }
+    if (screen === "attend") {
+      document.getElementById("attendAsk").textContent = state.name + ", would you like to attend?";
     }
     if (screen === "phone") {
       var optional = state.path === "no";
@@ -274,13 +281,13 @@
 
   document.getElementById("eveningContinue").addEventListener("click", function () {
     tap(8);
-    show("attend");
+    show("name");
   });
 
   document.getElementById("answerYes").addEventListener("click", function () {
     state.path = "yes";
     tap([12, 36, 14]);
-    show("name");
+    show("phone");
   });
 
   document.getElementById("answerNo").addEventListener("click", function () {
@@ -291,17 +298,17 @@
 
   document.getElementById("alrightContinue").addEventListener("click", function () {
     tap(8);
-    show("name");
+    show("phone");
   });
 
   nameInput.addEventListener("input", updateCard);
 
   document.getElementById("nameBack").addEventListener("click", function () {
-    show(state.path === "no" ? "alright" : "attend");
+    show("evening");
   });
 
   document.getElementById("phoneBack").addEventListener("click", function () {
-    show("name");
+    show(state.path === "no" ? "alright" : "attend");
   });
 
   document.getElementById("nameForm").addEventListener("submit", function (event) {
@@ -314,7 +321,7 @@
     state.name = cleaned;
     updateCard();
     tap(8);
-    show("phone");
+    show("attend");
   });
 
   document.getElementById("phoneForm").addEventListener("submit", function (event) {
