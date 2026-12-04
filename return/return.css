@@ -227,7 +227,11 @@
 .return-no {
   width: 100%;
   min-height: 68px;
+  height: auto;
   font-size: 1.15rem;
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.25;
 }
 
 .return-no {
@@ -313,27 +317,36 @@
 
 .return-field {
   display: block;
+  position: relative;
+  z-index: 1;
   width: 100%;
   box-sizing: border-box;
   margin-top: 21px;
   min-height: 64px;
   padding: 14px 16px;
-  border: 1px solid rgba(247, 242, 232, 0.35);
+  border: 1px solid rgba(8, 22, 16, 0.35);
   border-radius: 13px;
-  background: rgba(14, 42, 28, 0.45);
-  color: var(--ivory);
+  background-color: #F7F2E8;
+  color: #081610;
+  -webkit-text-fill-color: #081610;
+  caret-color: #081610;
+  color-scheme: light;
   font-family: var(--serif);
-  font-size: 1.45rem;
-  line-height: 1.2;
+  font-size: max(16px, 1.35rem);
+  line-height: 1.4;
   text-align: center;
-  caret-color: var(--ivory);
+  opacity: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: 0 0 0 1000px #F7F2E8 inset;
+  touch-action: manipulation;
 }
 
-.return-field::placeholder { color: rgba(247, 242, 232, 0.4); }
+.return-field::placeholder { color: rgba(8, 22, 16, 0.45); -webkit-text-fill-color: rgba(8, 22, 16, 0.45); }
 
 .return-field:focus {
   outline: none;
-  border-color: rgba(247, 242, 232, 0.7);
+  border-color: #B80E2C;
 }
 
 .return-field:focus-visible {
@@ -343,10 +356,13 @@
 
 .return-field.is-invalid { border-color: #F8384C; }
 
-.return-field:-webkit-autofill {
-  -webkit-text-fill-color: #F7F2E8;
-  caret-color: #F7F2E8;
-  box-shadow: 0 0 0 1000px #173E2C inset;
+.return-field:-webkit-autofill,
+.return-field:-webkit-autofill:hover,
+.return-field:-webkit-autofill:focus {
+  -webkit-text-fill-color: #081610;
+  caret-color: #081610;
+  box-shadow: 0 0 0 1000px #F7F2E8 inset;
+  transition: background-color 9999s ease-out;
 }
 
 .dial-row {
@@ -360,7 +376,7 @@
 .dial {
   appearance: none;
   min-width: 64px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 8px 12px;
   border: 1px solid rgba(247, 242, 232, 0.35);
   border-radius: 999px;
@@ -403,21 +419,6 @@
   font-size: 1.05rem;
   line-height: 1.45;
 }
-
-.return-screen[data-screen="declined"] .dial-row { margin-top: 8px; }
-.return-screen[data-screen="declined"] .return-field {
-  margin-top: 10px;
-  min-height: 48px;
-  font-size: 1.15rem;
-  background: transparent;
-}
-.return-screen[data-screen="declined"] .dial {
-  min-height: 36px;
-  min-width: 56px;
-  font-size: 0.95rem;
-  opacity: 0.8;
-}
-.return-screen[data-screen="declined"] .dial.is-on { opacity: 1; }
 
 .seal {
   width: 74px;

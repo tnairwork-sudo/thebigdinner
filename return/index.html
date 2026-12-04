@@ -42,6 +42,7 @@ fbq('track', 'PageView');
     <li data-stamp="answer"><span>Answer</span></li>
     <li data-stamp="name" hidden><span>Name</span></li>
     <li data-stamp="number" hidden><span>Number</span></li>
+    <li data-stamp="list" hidden><span>List</span></li>
   </ol>
 
   <article class="return-card" id="guestCard" hidden>
@@ -95,12 +96,12 @@ fbq('track', 'PageView');
       <div class="return-actions">
         <button class="btn" type="submit">Continue</button>
       </div>
-      <button class="return-back" type="button" data-back="attend">Back</button>
+      <button class="return-back" type="button" id="nameBack">Back</button>
     </form>
 
     <form class="return-screen" id="phoneForm" data-screen="phone" novalidate hidden>
       <h1 class="return-ask">Your number.</h1>
-      <p class="return-aside">With the country code.</p>
+      <p class="return-aside" id="phoneAside">With the country code.</p>
       <div class="dial-row" role="radiogroup" aria-label="Country code">
         <button class="dial is-on" type="button" role="radio" aria-checked="true" data-dial="+91">+91</button>
         <button class="dial" type="button" role="radio" aria-checked="false" data-dial="+971">+971</button>
@@ -111,39 +112,42 @@ fbq('track', 'PageView');
       <label class="sr" for="dialOther">Country code</label>
       <input class="return-field return-code" id="dialOther" type="text" inputmode="tel" autocomplete="tel-country-code" maxlength="5" placeholder="+" hidden>
       <label class="sr" for="guestPhone">Phone number</label>
-      <input class="return-field" id="guestPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" enterkeyhint="done" aria-describedby="phoneError">
+      <input class="return-field" id="guestPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="24" enterkeyhint="done" aria-describedby="phoneError">
       <p class="return-error" id="phoneError" role="alert" hidden></p>
       <div class="return-actions">
         <button class="btn" type="submit" id="phoneContinue">Continue</button>
       </div>
-      <button class="return-back" type="button" data-back="name">Back</button>
+      <button class="return-back" type="button" id="phoneBack">Back</button>
     </form>
 
     <section class="return-screen" data-screen="noted" hidden>
       <h1 class="return-ask" id="notedAsk"></h1>
     </section>
 
-    <section class="return-screen" data-screen="declined" hidden>
+    <section class="return-screen" data-screen="alright" hidden>
+      <div class="seal" aria-hidden="true"><span>TBD</span></div>
       <h1 class="return-ask">Alright. See you next time.</h1>
-      <p class="return-quiet-note">A number, if the reminders are yours.</p>
-      <div class="dial-row" role="radiogroup" aria-label="Country code">
-        <button class="dial" type="button" role="radio" data-dial="+91">+91</button>
-        <button class="dial" type="button" role="radio" data-dial="+971">+971</button>
-        <button class="dial" type="button" role="radio" data-dial="+44">+44</button>
-        <button class="dial" type="button" role="radio" data-dial="+1">+1</button>
-        <button class="dial" type="button" role="radio" data-dial="other">Other</button>
+      <div class="return-actions">
+        <button class="btn" type="button" id="alrightContinue">Continue</button>
       </div>
-      <label class="sr" for="optDialOther">Country code</label>
-      <input class="return-field return-code" id="optDialOther" type="text" inputmode="tel" autocomplete="tel-country-code" maxlength="5" placeholder="+" hidden>
-      <label class="sr" for="optPhone">Phone number</label>
-      <input class="return-field" id="optPhone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" aria-describedby="optError">
-      <p class="return-error" id="optError" role="alert" hidden></p>
-      <button class="return-quiet" type="button" id="optOut">Stop the monthly reminders</button>
       <button class="return-back" type="button" data-back="attend">Back</button>
     </section>
 
-    <section class="return-screen" data-screen="opted" hidden>
-      <h1 class="return-ask">The monthly reminders will stop.</h1>
+    <section class="return-screen" data-screen="list" hidden>
+      <h1 class="return-ask">The list.</h1>
+      <div class="return-actions">
+        <button class="btn" type="button" id="keepList">Keep me on the list</button>
+        <button class="return-no" type="button" id="removeList">Remove me from all future evenings</button>
+      </div>
+      <button class="return-back" type="button" data-back="phone">Back</button>
+    </section>
+
+    <section class="return-screen" data-screen="kept" hidden>
+      <h1 class="return-ask">You remain on the list.</h1>
+    </section>
+
+    <section class="return-screen" data-screen="removed" hidden>
+      <h1 class="return-ask">You are off the list for every future evening.</h1>
     </section>
   </div>
 </main>

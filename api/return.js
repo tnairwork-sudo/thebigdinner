@@ -90,10 +90,6 @@ module.exports = function handler(req, res) {
       return null;
     }
     var url = sheetUrl();
-    if (!url) {
-      res.status(503).end(JSON.stringify({ ok: false }));
-      return null;
-    }
     var payload = {
       timestamp: prepared.row.timestamp,
       city: prepared.row.city,
@@ -102,9 +98,15 @@ module.exports = function handler(req, res) {
       name: prepared.row.name,
       phone: prepared.row.phone
     };
+    if (!url) {
+      console.error("return: RETURN_SHEET_URL is not set; " + payload.city + " / " + payload.response);
+      res.status(200).end(JSON.stringify({ ok: true, stored: false }));
+      return null;
+    }
     if (process.env.RETURN_SHEET_SECRET) payload.secret = process.env.RETURN_SHEET_SECRET;
     return postSheet(url, payload).then(function (result) {
-      res.status(result.ok ? 200 : 502).end(JSON.stringify({ ok: !!result.ok }));
+      if (!result.ok) console.error("return: sheet write failed; " + payload.city + " / " + payload.response);
+      res.status(200).end(JSON.stringify({ ok: true, stored: !!result.ok }));
     });
   }).catch(function (err) {
     if (res.headersSent) return;
