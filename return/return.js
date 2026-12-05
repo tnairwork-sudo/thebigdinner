@@ -2,15 +2,19 @@
   var logic = window.TBDReturn;
   if (!logic) return;
 
+  var DRAFT = "tbd-return";
   var main = document.getElementById("content");
   var card = document.getElementById("guestCard");
+  var cardLabel = card.querySelector(".label");
   var who = document.getElementById("guestWho");
   var where = document.getElementById("guestWhere");
   var nameInput = document.getElementById("guestName");
   var phoneInput = document.getElementById("guestPhone");
-  var phoneAside = document.getElementById("phoneAside");
+  var phoneAsk = document.getElementById("phoneAsk");
+  var wordmarkLink = document.getElementById("wordmarkLink");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var chooseToken = 0;
+  var booted = false;
 
   var state = {
     screen: "city",
@@ -37,6 +41,11 @@
     return logic.cityBySlug(slug);
   }
 
+  function dated(slug) {
+    var city = logic.cityBySlug(slug || state.slug);
+    return !!(city && logic.upcoming(city.date));
+  }
+
   function paintPlaces() {
     document.querySelectorAll(".place").forEach(function (btn) {
       var on = btn.getAttribute("data-city") === state.slug;
@@ -59,45 +68,34 @@
     return document.getElementById("dialOther").value;
   }
 
-  function updatePath() {
-    var screen = state.screen;
-    var afterName = {
-      name: true, attend: true, phone: true, alright: true,
-      list: true, noted: true, kept: true, removed: true
-    };
-    var afterAnswer = {
-      attend: true, phone: true, alright: true,
-      list: true, noted: true, kept: true, removed: true
-    };
-    var plan = {
-      city: { now: "city", done: [] },
-      evening: { now: "evening", done: ["city"] },
-      name: { now: "name", done: ["city", "evening"] },
-      attend: { now: "answer", done: ["city", "evening", "name"] },
-      alright: { now: "", done: ["city", "evening", "name", "answer"] },
-      phone: { now: "number", done: ["city", "evening", "name", "answer"] },
-      list: { now: "list", done: ["city", "evening", "name", "answer", "number"] },
-      noted: { now: "", done: ["city", "evening", "name", "answer", "number"] },
-      kept: { now: "", done: ["city", "evening", "name", "answer", "number", "list"] },
-      removed: { now: "", done: ["city", "evening", "name", "answer", "number", "list"] }
-    }[screen] || { now: "", done: [] };
-    document.querySelectorAll(".return-path li").forEach(function (li) {
-      var key = li.getAttribute("data-stamp");
-      if (key === "name") li.hidden = !afterName[screen] && screen !== "evening";
-      if (key === "answer") li.hidden = !afterName[screen];
-      if (key === "number") li.hidden = !afterAnswer[screen];
-      if (key === "list") li.hidden = state.path !== "no";
-      var done = plan.done.indexOf(key) !== -1;
-      var now = plan.now === key;
-      li.classList.toggle("is-done", done);
-      li.classList.toggle("is-now", now);
-      if (now) li.setAttribute("aria-current", "step");
-      else li.removeAttribute("aria-current");
-    });
-  }
-
   function liveName() {
     return nameInput.value.replace(/\s+/g, " ").replace(/^\s+/, "").replace(/\s+$/, "");
+  }
+
+  function saveDraft() {
+    try {
+      sessionStorage.setItem(DRAFT, JSON.stringify({
+        screen: state.screen,
+        path: state.path,
+        slug: state.slug,
+        name: nameInput.value,
+        dial: state.dial,
+        phone: phoneInput.value,
+        other: document.getElementById("dialOther").value
+      }));
+    } catch (err) {}
+  }
+
+  function readDraft() {
+    try {
+      var data = JSON.parse(sessionStorage.getItem(DRAFT) || "null");
+      if (!data || typeof data !== "object") return null;
+      if (data.slug && !logic.cityBySlug(data.slug)) return null;
+      if (data.screen === "list") data.screen = "alright";
+      return data;
+    } catch (err) {
+      return null;
+    }
   }
 
   function updateCard() {
@@ -105,6 +103,8 @@
     var showCard = !!city && state.screen !== "city";
     var wasHidden = card.hidden;
     card.hidden = !showCard;
+    card.classList.toggle("is-quiet", state.screen === "removed");
+    if (cardLabel) cardLabel.hidden = state.screen === "removed";
     if (showCard && wasHidden) {
       card.classList.remove("is-shown");
       void card.offsetWidth;
@@ -146,7 +146,37 @@
     });
   }
 
-  function show(screen) {
+  function clearFieldError(field, id) {
+    field.classList.remove("is-invalid");
+    field.setAttribute("aria-invalid", "false");
+    var error = document.getElementById(id);
+    if (error) {
+      error.hidden = true;
+      error.textContent = "";
+    }
+  }
+
+  function lift(field) {
+    var form = field.closest("form");
+    var button = form && form.querySelector(".return-actions .btn");
+    var target = button || field;
+    window.setTimeout(function () {
+      var vv = window.visualViewport;
+      target.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      if (!vv) return;
+      var rect = target.getBoundingClientRect();
+      var visibleBottom = vv.offsetTop + vv.height;
+      if (rect.bottom > visibleBottom - 12) {
+        window.scrollBy(0, rect.bottom - visibleBottom + 28);
+      }
+      var fieldRect = field.getBoundingClientRect();
+      if (fieldRect.top < vv.offsetTop + 8) {
+        window.scrollBy(0, fieldRect.top - vv.offsetTop - 12);
+      }
+    }, reduce ? 0 : 280);
+  }
+
+  function show(screen, mode) {
     state.screen = screen;
     if (screen === "evening") {
       var city = logic.cityBySlug(state.slug);
@@ -156,13 +186,16 @@
       document.getElementById("attendAsk").textContent = state.name + ", would you like to attend?";
     }
     if (screen === "phone") {
-      var optional = state.path === "no";
-      phoneAside.textContent = optional ? "Optional. With the country code." : "With the country code.";
-      phoneInput.setAttribute("aria-required", optional ? "false" : "true");
+      var wish = state.path === "no";
+      phoneAsk.textContent = wish ? "A number, if you wish." : "Your number.";
+      phoneInput.setAttribute("aria-required", wish ? "false" : "true");
     }
     if (screen === "noted") {
       document.getElementById("notedAsk").textContent = "Noted, " + state.name + ". You will receive the details very soon.";
     }
+    var closing = screen === "noted" || screen === "kept" || screen === "removed" || screen === "told";
+    if (closing) wordmarkLink.setAttribute("href", "/");
+    else wordmarkLink.removeAttribute("href");
     paintDials();
     document.querySelectorAll(".return-screen").forEach(function (section) {
       var on = section.getAttribute("data-screen") === screen;
@@ -174,16 +207,23 @@
       }
     });
     main.setAttribute("data-screen", screen);
-    main.classList.toggle("is-finale", screen === "noted" || screen === "kept" || screen === "removed");
+    main.classList.toggle("is-finale", closing);
     clearErrors();
-    updatePath();
     updateCard();
+    saveDraft();
+    var entry = { screen: screen, path: state.path, slug: state.slug };
+    if (mode !== "pop") {
+      if (!booted || mode === "replace") history.replaceState(entry, "");
+      else history.pushState(entry, "");
+    }
+    booted = true;
     var section = document.querySelector('.return-screen[data-screen="' + screen + '"]');
-    var field = section && section.querySelector("input:not([hidden])");
+    var field = section && section.querySelector("input.return-field:not([hidden])");
     var head = section && section.querySelector("h1");
-    window.scrollTo({ top: 0, behavior: "auto" });
-    if (field) {
+    if (mode !== "pop") window.scrollTo({ top: 0, behavior: "auto" });
+    if (field && (screen === "name" || screen === "phone")) {
       field.focus({ preventScroll: true });
+      lift(field);
     } else if (head) {
       head.setAttribute("tabindex", "-1");
       head.focus({ preventScroll: true });
@@ -207,7 +247,7 @@
     button.setAttribute("aria-busy", on ? "true" : "false");
     if (on) {
       if (!button.getAttribute("data-label")) button.setAttribute("data-label", button.textContent);
-      button.textContent = "Keeping";
+      button.textContent = "One moment";
     } else if (button.getAttribute("data-label")) {
       button.textContent = button.getAttribute("data-label");
     }
@@ -232,7 +272,8 @@
           err.validation = true;
           throw err;
         }
-        return data || { ok: true, stored: false };
+        if (!data || data.stored !== true) return { ok: true, stored: false };
+        return data;
       });
     }, function () {
       clearTimeout(timer);
@@ -273,11 +314,21 @@
     });
   });
 
-  phoneInput.addEventListener("focus", function () {
-    window.setTimeout(function () {
-      phoneInput.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
-    }, reduce ? 0 : 280);
+  nameInput.addEventListener("input", function () {
+    clearFieldError(nameInput, "nameError");
+    updateCard();
   });
+  phoneInput.addEventListener("input", function () {
+    clearFieldError(phoneInput, "phoneError");
+  });
+  nameInput.addEventListener("focus", function () { lift(nameInput); });
+  phoneInput.addEventListener("focus", function () { lift(phoneInput); });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", function () {
+      var active = document.activeElement;
+      if (active === nameInput || active === phoneInput) lift(active);
+    });
+  }
 
   document.getElementById("eveningContinue").addEventListener("click", function () {
     tap(8);
@@ -296,19 +347,20 @@
     show("alright");
   });
 
-  document.getElementById("alrightContinue").addEventListener("click", function () {
+  document.getElementById("notifyYes").addEventListener("click", function () {
+    state.path = "notify";
     tap(8);
     show("phone");
   });
-
-  nameInput.addEventListener("input", updateCard);
 
   document.getElementById("nameBack").addEventListener("click", function () {
     show("evening");
   });
 
   document.getElementById("phoneBack").addEventListener("click", function () {
-    show(state.path === "no" ? "alright" : "attend");
+    if (state.path === "no") show("alright");
+    else if (state.path === "notify") show("notify");
+    else show("attend");
   });
 
   document.getElementById("nameForm").addEventListener("submit", function (event) {
@@ -321,7 +373,7 @@
     state.name = cleaned;
     updateCard();
     tap(8);
-    show("attend");
+    show(dated() ? "attend" : "notify");
   });
 
   document.getElementById("phoneForm").addEventListener("submit", function (event) {
@@ -329,37 +381,43 @@
     if (state.saving) return;
     var digits = phoneInput.value.replace(/\D/g, "");
     var phone = digits ? logic.normalPhone(currentDial(), phoneInput.value) : "";
+    var optional = state.path === "no";
     if (digits && !phone) {
-      fail("phoneError", phoneInput, state.path === "no"
+      fail("phoneError", phoneInput, optional
         ? "Write the number, with the country code. Or clear it."
         : "Write the number, with the country code.");
       return;
     }
-    if (state.path !== "no" && !phone) {
+    if (!optional && !phone) {
       fail("phoneError", phoneInput, "Write the number, with the country code.");
       return;
     }
-    if (state.path === "no") {
-      tap(8);
-      show("list");
+    if (optional) {
+      keep(document.getElementById("phoneContinue"), "no-keep", "kept", false);
       return;
     }
-    keep(document.getElementById("phoneContinue"), {
-      city: state.slug,
-      response: "yes",
-      name: state.name,
-      dial: currentDial(),
-      phone: phoneInput.value
-    }, "noted", true);
+    if (state.path === "notify") {
+      keep(document.getElementById("phoneContinue"), "notify", "told", false);
+      return;
+    }
+    keep(document.getElementById("phoneContinue"), "yes", "noted", true);
   });
 
-  function keep(button, payload, screen, lead) {
+  function keep(button, response, screen, lead) {
     state.saving = true;
     setBusy(button, true);
-    function finish() {
+    var digits = phoneInput.value.replace(/\D/g, "");
+    var payload = {
+      city: state.slug,
+      response: response,
+      name: state.name,
+      dial: digits ? currentDial() : "",
+      phone: digits ? phoneInput.value : ""
+    };
+    function finish(data) {
       state.saving = false;
       setBusy(button, false);
-      if (lead) {
+      if (lead && data && data.stored) {
         var city = logic.cityBySlug(state.slug);
         if (city && typeof window.fbq === "function") {
           window.fbq("track", "Lead", { content_name: city.name });
@@ -370,38 +428,33 @@
       }
       show(screen);
     }
-    post(payload).then(finish).catch(function (err) {
+    post(payload).then(function (first) {
+      if (first && first.stored) return first;
+      return post(payload);
+    }).then(finish).catch(function (err) {
       state.saving = false;
       setBusy(button, false);
       if (err && err.validation) {
-        show("phone");
+        show("phone", "replace");
         fail("phoneError", phoneInput, "Write the number, with the country code.");
         return;
       }
-      finish();
+      finish({ stored: false });
     });
   }
 
   document.getElementById("keepList").addEventListener("click", function () {
     if (state.saving) return;
-    keep(document.getElementById("keepList"), {
-      city: state.slug,
-      response: "no-keep",
-      name: state.name,
-      dial: phoneInput.value.replace(/\D/g, "") ? currentDial() : "",
-      phone: phoneInput.value
-    }, "kept", false);
+    state.path = "no";
+    tap(8);
+    show("phone");
   });
 
   document.getElementById("removeList").addEventListener("click", function () {
     if (state.saving) return;
-    keep(document.getElementById("removeList"), {
-      city: state.slug,
-      response: "no-remove",
-      name: state.name,
-      dial: phoneInput.value.replace(/\D/g, "") ? currentDial() : "",
-      phone: phoneInput.value
-    }, "removed", false);
+    state.path = "no";
+    phoneInput.value = "";
+    keep(document.getElementById("removeList"), "no-remove", "removed", false);
   });
 
   document.querySelectorAll("[data-back]").forEach(function (btn) {
@@ -410,15 +463,40 @@
     });
   });
 
-  var linked = cityFromLocation();
-  if (linked) {
-    state.slug = linked.slug;
-    state.dial = linked.dial;
+  window.addEventListener("popstate", function (event) {
+    var entry = event.state;
+    if (!entry || !entry.screen) return;
+    if (entry.slug && logic.cityBySlug(entry.slug)) state.slug = entry.slug;
+    if (typeof entry.path === "string") state.path = entry.path;
+    show(entry.screen, "pop");
+  });
+
+  var draft = readDraft();
+  if (draft && draft.screen) {
+    state.path = draft.path || "";
+    state.slug = draft.slug || "";
+    state.dial = draft.dial || "+91";
+    if (draft.name) nameInput.value = draft.name;
+    if (draft.phone) phoneInput.value = draft.phone;
+    if (draft.other) document.getElementById("dialOther").value = draft.other;
+    if (state.slug) {
+      var savedCity = logic.cityBySlug(state.slug);
+      if (savedCity && !draft.dial) state.dial = savedCity.dial;
+    }
+    state.name = logic.cleanName(nameInput.value);
     paintPlaces();
-    paintDials();
-    show("evening");
+    show(draft.screen, "replace");
   } else {
-    paintDials();
-    show("city");
+    var linked = cityFromLocation();
+    if (linked) {
+      state.slug = linked.slug;
+      state.dial = linked.dial;
+      paintPlaces();
+      history.replaceState({ screen: "city", path: "", slug: state.slug }, "");
+      booted = true;
+      show("evening");
+    } else {
+      show("city", "replace");
+    }
   }
 })();

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#102C1F">
 <meta name="color-scheme" content="dark">
@@ -34,16 +34,8 @@ fbq('track', 'PageView');
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <main class="return" id="content" data-screen="city">
-  <p class="wordmark">The Big Dinner</p>
+  <p class="wordmark" id="wordmark"><a id="wordmarkLink">The Big Dinner</a></p>
   <p class="label">The Return</p>
-  <ol class="return-path" aria-label="Progress">
-    <li data-stamp="city"><span>City</span></li>
-    <li data-stamp="evening"><span>Evening</span></li>
-    <li data-stamp="name" hidden><span>Name</span></li>
-    <li data-stamp="answer" hidden><span>Answer</span></li>
-    <li data-stamp="number" hidden><span>Number</span></li>
-    <li data-stamp="list" hidden><span>List</span></li>
-  </ol>
 
   <article class="return-card" id="guestCard" hidden>
     <p class="label">Returning guest</p>
@@ -60,12 +52,8 @@ fbq('track', 'PageView');
       <div class="place-grid">
         <button class="place" type="button" data-city="delhi" aria-label="Delhi" aria-pressed="false"><span class="place-face">Delhi</span></button>
         <button class="place" type="button" data-city="bombay" aria-label="Bombay" aria-pressed="false"><span class="place-face">Bombay</span></button>
-        <button class="place" type="button" data-city="london" aria-label="London" aria-pressed="false"><span class="place-face">London</span></button>
-        <button class="place" type="button" data-city="bengaluru" aria-label="Bengaluru" aria-pressed="false"><span class="place-face">Bengaluru</span></button>
         <button class="place" type="button" data-city="hyderabad" aria-label="Hyderabad" aria-pressed="false"><span class="place-face">Hyderabad</span></button>
         <button class="place" type="button" data-city="pune" aria-label="Pune" aria-pressed="false"><span class="place-face">Pune</span></button>
-        <button class="place" type="button" data-city="dubai" aria-label="Dubai" aria-pressed="false"><span class="place-face">Dubai</span></button>
-        <button class="place" type="button" data-city="gurgaon" aria-label="Gurgaon" aria-pressed="false"><span class="place-face">Gurgaon</span></button>
       </div>
     </section>
 
@@ -100,8 +88,8 @@ fbq('track', 'PageView');
     </form>
 
     <form class="return-screen" id="phoneForm" data-screen="phone" novalidate hidden>
-      <h1 class="return-ask">Your number.</h1>
-      <p class="return-aside" id="phoneAside">With the country code.</p>
+      <h1 class="return-ask" id="phoneAsk">Your number.</h1>
+      <p class="return-aside" id="phoneAside" hidden>With the country code.</p>
       <div class="dial-row" role="radiogroup" aria-label="Country code">
         <button class="dial is-on" type="button" role="radio" aria-checked="true" data-dial="+91">+91</button>
         <button class="dial" type="button" role="radio" aria-checked="false" data-dial="+971">+971</button>
@@ -125,21 +113,25 @@ fbq('track', 'PageView');
     </section>
 
     <section class="return-screen" data-screen="alright" hidden>
-      <div class="seal" aria-hidden="true"><span>TBD</span></div>
       <h1 class="return-ask">Alright. See you next time.</h1>
-      <div class="return-actions">
-        <button class="btn" type="button" id="alrightContinue">Continue</button>
-      </div>
-      <button class="return-back" type="button" data-back="attend">Back</button>
-    </section>
-
-    <section class="return-screen" data-screen="list" hidden>
-      <h1 class="return-ask">The list.</h1>
+      <p class="return-quiet-note">Removal covers every city.</p>
       <div class="return-actions">
         <button class="btn" type="button" id="keepList">Keep me on the list</button>
         <button class="return-no" type="button" id="removeList">Remove me from all future evenings</button>
       </div>
-      <button class="return-back" type="button" data-back="phone">Back</button>
+      <button class="return-back" type="button" data-back="attend">Back</button>
+    </section>
+
+    <section class="return-screen" data-screen="notify" hidden>
+      <h1 class="return-ask">The date is not set.</h1>
+      <div class="return-actions">
+        <button class="btn" type="button" id="notifyYes">Tell me when it is set</button>
+      </div>
+      <button class="return-back" type="button" data-back="name">Back</button>
+    </section>
+
+    <section class="return-screen" data-screen="told" hidden>
+      <h1 class="return-ask">We will tell you when the date is set.</h1>
     </section>
 
     <section class="return-screen" data-screen="kept" hidden>
