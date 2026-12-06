@@ -43,6 +43,18 @@
       ]
     },
     {
+      "source": "/evening",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
+      "source": "/evening/",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
       "source": "/info",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex" }
