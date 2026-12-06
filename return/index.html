@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#102C1F">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no, email=no, address=no">
+<title>The Return · The Big Dinner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/return/return.css">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '877778778734446');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=877778778734446&ev=PageView&noscript=1" alt="" /></noscript>
+<!-- End Meta Pixel Code -->
+<script src="/pixel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<main class="return" id="content" data-screen="city">
+  <p class="wordmark" id="wordmark"><a id="wordmarkLink">The Big Dinner</a></p>
+  <p class="label">The Return</p>
+
+  <article class="return-card" id="guestCard" hidden>
+    <p class="label">Returning guest</p>
+    <span class="return-rule" aria-hidden="true"></span>
+    <p class="return-who is-waiting" id="guestWho">Your name</p>
+    <p class="return-where is-waiting" id="guestWhere">Your city</p>
+  </article>
+
+  <div class="return-stage">
+    <section class="return-screen" data-screen="city">
+      <h1 class="return-ask">You're a repeat guest.</h1>
+      <p class="return-question">Which city is yours?</p>
+      <p class="return-aside">The gang meets again.</p>
+      <div class="place-grid">
+        <button class="place" type="button" data-city="delhi" aria-label="Delhi" aria-pressed="false"><span class="place-face">Delhi</span></button>
+        <button class="place" type="button" data-city="bombay" aria-label="Bombay" aria-pressed="false"><span class="place-face">Bombay</span></button>
+        <button class="place" type="button" data-city="hyderabad" aria-label="Hyderabad" aria-pressed="false"><span class="place-face">Hyderabad</span></button>
+        <button class="place" type="button" data-city="pune" aria-label="Pune" aria-pressed="false"><span class="place-face">Pune</span></button>
+      </div>
+    </section>
+
+    <section class="return-screen" data-screen="evening" hidden>
+      <div class="seal" aria-hidden="true"><span>TBD</span></div>
+      <h1 class="return-ask" id="eveningAsk"></h1>
+      <div class="return-actions">
+        <button class="btn" type="button" id="eveningContinue">Continue</button>
+      </div>
+      <button class="return-back" type="button" data-back="city">Back</button>
+    </section>
+
+    <section class="return-screen" data-screen="attend" hidden>
+      <h1 class="return-ask" id="attendAsk">Would you like to attend?</h1>
+      <div class="return-actions is-choice">
+        <button class="btn" type="button" id="answerYes">Yes</button>
+        <button class="return-no" type="button" id="answerNo">No</button>
+      </div>
+      <p class="return-error" id="attendError" role="alert" hidden></p>
+      <button class="return-back" type="button" data-back="name">Back</button>
+    </section>
+
+    <form class="return-screen" id="nameForm" data-screen="name" novalidate hidden>
+      <h1 class="return-ask">Your name.</h1>
+      <label class="sr" for="guestName">Name</label>
+      <input class="return-field" id="guestName" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="80" enterkeyhint="next" aria-describedby="nameError">
+      <p class="return-error" id="nameError" role="alert" hidden></p>
+      <div class="return-actions">
+        <button class="btn" type="submit">Continue</button>
+      </div>
+      <button class="return-back" type="button" id="nameBack">Back</button>
+    </form>
+
+    <form class="return-screen" id="phoneForm" data-screen="phone" novalidate hidden>
+      <h1 class="return-ask" id="phoneAsk">Your number.</h1>
+      <p class="return-aside" id="phoneAside" hidden>With the country code.</p>
+      <div class="dial-row" role="radiogroup" aria-label="Country code">
+        <button class="dial is-on" type="button" role="radio" aria-checked="true" data-dial="+91">+91</button>
+        <button class="dial" type="button" role="radio" aria-checked="false" data-dial="+971">+971</button>
+        <button class="dial" type="button" role="radio" aria-checked="false" data-dial="+44">+44</button>
+        <button class="dial" type="button" role="radio" aria-checked="false" data-dial="+1">+1</button>
+        <button class="dial" type="button" role="radio" aria-checked="false" data-dial="other">Other</button>
+      </div>
+      <label class="sr" for="dialOther">Country code</label>
+      <input class="return-field return-code" id="dialOther" type="text" inputmode="tel" autocomplete="tel-country-code" maxlength="5" placeholder="+" hidden>
+      <label class="sr" for="guestPhone">Phone number</label>
+      <input class="return-field" id="guestPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="24" enterkeyhint="done" aria-describedby="phoneError">
+      <p class="return-error" id="phoneError" role="alert" hidden></p>
+      <div class="return-actions">
+        <button class="btn" type="submit" id="phoneContinue">Continue</button>
+      </div>
+      <button class="return-back" type="button" id="phoneBack">Back</button>
+    </form>
+
+    <section class="return-screen" data-screen="noted" hidden>
+      <h1 class="return-ask" id="notedAsk"></h1>
+    </section>
+
+    <section class="return-screen" data-screen="alright" hidden>
+      <h1 class="return-ask">Alright. See you next time.</h1>
+      <p class="return-quiet-note">Removal covers every city.</p>
+      <div class="return-actions">
+        <button class="btn" type="button" id="keepList">Keep me on the list</button>
+        <button class="return-no" type="button" id="removeList">Remove me from all future evenings</button>
+      </div>
+      <button class="return-back" type="button" data-back="attend">Back</button>
+    </section>
+
+    <section class="return-screen" data-screen="notify" hidden>
+      <h1 class="return-ask">The date is not set.</h1>
+      <div class="return-actions">
+        <button class="btn" type="button" id="notifyYes">Tell me when it is set</button>
+      </div>
+      <button class="return-back" type="button" data-back="name">Back</button>
+    </section>
+
+    <section class="return-screen" data-screen="told" hidden>
+      <h1 class="return-ask">We will tell you when the date is set.</h1>
+    </section>
+
+    <section class="return-screen" data-screen="kept" hidden>
+      <h1 class="return-ask">You remain on the list.</h1>
+    </section>
+
+    <section class="return-screen" data-screen="removed" hidden>
+      <h1 class="return-ask">You are off the list for every future evening.</h1>
+    </section>
+  </div>
+</main>
+<noscript><p class="return-aside">The Return needs JavaScript.</p></noscript>
+<script src="/lib/return-logic.js"></script>
+<script src="/return/return.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script><script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

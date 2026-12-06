@@ -16,7 +16,32 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/return/:city([a-zA-Z]+)",
+      "destination": "/return/index.html"
+    }
+  ],
   "headers": [
+    {
+      "source": "/return",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
+      "source": "/return/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
+      "source": "/api/return",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
     {
       "source": "/info",
       "headers": [
