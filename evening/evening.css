@@ -1,0 +1,160 @@
+/* The Evening. Loaded only here. Same field, type, and lacquer as the house. */
+
+.evening {
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding:
+    max(var(--s3), env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(var(--s3), env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  text-align: center;
+}
+
+.evening > .wordmark { flex: none; margin: 0; }
+
+.evening-open {
+  width: min(100%, 36rem);
+  margin-top: var(--s1);
+}
+
+.evening-open .label { margin: 0; }
+
+.evening-line {
+  margin: var(--s0) auto 0;
+  max-width: 22em;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  line-height: 1.35;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.film-frame {
+  position: relative;
+  width: min(100%, calc((100svh - 11rem) * 9 / 16));
+  margin-top: var(--s1);
+  border: 1px solid rgba(247, 242, 232, 0.28);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: #081610;
+  box-shadow: var(--shadow);
+  line-height: 0;
+}
+
+.film-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  max-height: calc(100svh - 11rem);
+  object-fit: cover;
+  background: #081610;
+  cursor: pointer;
+}
+
+.evening .film-sound {
+  position: absolute;
+  top: auto;
+  right: auto;
+  left: 50%;
+  bottom: var(--s0);
+  width: auto;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 2;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--btn);
+  border-radius: var(--r-pill);
+  background: var(--btn);
+  color: var(--on-btn);
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant: small-caps;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.evening .film-sound:hover,
+.evening .film-sound:focus-visible {
+  transform: translateX(-50%);
+  background: var(--btn-hover);
+  color: var(--on-btn);
+  border-color: var(--btn-hover);
+}
+
+.film-sound:focus-visible {
+  outline: 2px solid var(--lacquer);
+  outline-offset: 3px;
+}
+
+.film-sound[hidden] { display: none !important; }
+
+.evening-quote {
+  width: min(100%, 28rem);
+  margin: var(--s2) auto 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+  line-height: 1.28;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+
+.evening-end {
+  width: min(100%, 28rem);
+  margin-top: var(--s1);
+  margin-bottom: var(--s2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.evening-close {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  line-height: 1.4;
+  color: var(--ink-soft);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.evening-end.is-shown .evening-close,
+.evening-end.is-ended .evening-close {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 759px) {
+  .film-frame {
+    width: 100%;
+  }
+  .film-frame video {
+    max-height: none;
+  }
+}
+
+@media (min-width: 760px) {
+  .evening { padding-top: var(--s4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evening-close {
+    transition: none;
+    transform: none;
+  }
+}
