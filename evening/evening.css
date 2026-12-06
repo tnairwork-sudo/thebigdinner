@@ -115,6 +115,7 @@
 .evening-end {
   width: min(100%, 28rem);
   margin-top: var(--s1);
+  margin-bottom: var(--s2);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -132,28 +133,11 @@
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.evening-end .btn {
-  width: min(100%, 26rem);
-  min-height: 64px;
-  height: auto;
-  margin-top: var(--s1);
-  white-space: normal;
-  text-wrap: balance;
-  line-height: 1.25;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
 .evening-end.is-shown .evening-close,
-.evening-end.is-shown .btn,
-.evening-end.is-ended .evening-close,
-.evening-end.is-ended .btn {
+.evening-end.is-ended .evening-close {
   opacity: 1;
   transform: none;
 }
-
-.evening-end.is-ended .btn { transition-delay: 0.75s; }
 
 @media (max-width: 759px) {
   .film-frame {
@@ -169,8 +153,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .evening-close,
-  .evening-end .btn {
+  .evening-close {
     transition: none;
     transform: none;
   }
