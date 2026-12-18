@@ -3480,3 +3480,32 @@ body.has-sound .guest-card .invite-stack > .invite-btn { margin-top: 0; }
 .city-card[data-city="dubai"] .city-card-invite:focus-visible {
   transform: translateX(-50%);
 }
+
+/* The Story. Same field, type, and measure as the rest of the house.
+   The masthead stays centred. The essay is flush left so a long piece can be read. */
+.story-home {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  line-height: 0;
+  text-decoration: none;
+}
+.story-mark {
+  display: block;
+  width: clamp(128px, 34vw, 168px);
+  height: auto;
+  margin: 0 auto var(--s1);
+}
+.story-page .masthead {
+  padding-bottom: var(--s2);
+}
+.story-page .masthead .rule-line {
+  margin-bottom: 0;
+}
+.story-essay {
+  text-align: left;
+}
+.story-essay .prose {
+  text-align: start;
+  text-wrap: pretty;
+}

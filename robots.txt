@@ -1,0 +1,7 @@
+# Public pages are listed in the sitemap.
+# /info and /return stay out of it. Their noindex tags are unchanged.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.thebigdinner.in/sitemap.xml
