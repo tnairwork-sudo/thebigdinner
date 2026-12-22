@@ -207,7 +207,7 @@ fbq('track', 'PageView');
   </div>
   <div class="attention-tickets">
     <a class="attention-ticket" href="https://chat.whatsapp.com/LegheubyQ4JIOW3Tu0Rpbq" target="_blank" rel="noopener noreferrer">Join the Announcement Group</a>
-    <button class="attention-ticket js-open-invite" type="button">Request an Invitation for The Big Dinner.</button>
+    <a class="attention-ticket" href="/#introduction">Begin the Introduction</a>
   </div>
   <div class="attention-film">
     <video controls playsinline preload="metadata" poster="/assets/film/explainer-poster.jpg" width="1080" height="1920" aria-label="The Big Dinner">
@@ -704,10 +704,7 @@ fbq('track', 'PageView');
 
   var params = new URLSearchParams(location.search);
   if (params.get("invite") === "1") {
-    var clean = location.pathname.replace(/index\.html$/, "");
-    if (!clean) clean = "/";
-    history.replaceState(null, "", clean);
-    openOverlay();
+    location.replace("/#introduction");
   }
 </script>
 </body>
