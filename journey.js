@@ -180,7 +180,7 @@
   }
 
   function formatDuration(seconds) {
-    var total = Math.round(Number(seconds) || 0);
+    var total = Math.floor(Number(seconds) || 0);
     if (total <= 0) return "";
     var minutes = Math.floor(total / 60);
     var remain = total % 60;
@@ -195,7 +195,7 @@
     var el = document.getElementById("filmDuration");
     if (!el) return;
     var text = formatDuration(seconds);
-    el.textContent = text ? "Duration: " + text + "." : "Duration: 1 minute 51 seconds.";
+    el.textContent = text ? "Duration: " + text + "." : "Duration: 1 minute 50 seconds.";
   }
 
   function isUnlocked() {
@@ -319,8 +319,12 @@
     if (links) links.classList.toggle("is-locked", !unlocked);
     if (cityPanel) cityPanel.hidden = !unlocked;
     document.querySelectorAll(".invite-links a, .city-card-invite, #formLink").forEach(function (link) {
-      if (unlocked) link.removeAttribute("aria-disabled");
-      else link.setAttribute("aria-disabled", "true");
+      if (unlocked) {
+        link.removeAttribute("aria-disabled");
+        link.removeAttribute("tabindex");
+      } else {
+        link.setAttribute("aria-disabled", "true");
+      }
     });
     paintCtas();
   }
@@ -461,7 +465,7 @@
     }
 
     if (video.readyState >= 1 && video.duration) setDurationLabel(video.duration);
-    else setDurationLabel(110.501995);
+    else setDurationLabel(110);
 
     video.addEventListener("loadedmetadata", function () {
       if (video.duration && isFinite(video.duration)) setDurationLabel(video.duration);
