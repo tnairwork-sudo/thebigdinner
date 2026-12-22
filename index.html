@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102C1F">
+<meta name="theme-color" content="#004225">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no, email=no, address=no">
 <title>The Big Dinner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/journey.css">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -29,232 +30,189 @@ fbq('track', 'PageView');
 <!-- End Meta Pixel Code -->
 <script src="/pixel.js" defer></script>
 </head>
-<body class="theme-dark has-sound">
+<body class="theme-dark has-sound journey">
 <a class="skip" href="#content">Skip to content</a>
 
 <button class="sound" id="soundToggle" type="button" aria-pressed="false">Sound: Off</button>
 
 <main id="content">
-  <div class="approach" id="approach">
-    <p class="approach-note" id="approachNote" aria-live="polite">The room</p>
-    <div class="approach-rail" id="approachRail" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Closer to an invitation">
-      <span class="approach-fill" id="approachFill"></span>
-      <ol class="approach-ticks" id="approachTicks" aria-hidden="true">
-        <li data-tick="room"></li>
-        <li data-tick="films"></li>
-        <li data-tick="philosophy"></li>
-        <li data-tick="standard"></li>
-        <li data-tick="lineage"></li>
-        <li data-tick="cities"></li>
-        <li data-tick="invitation"></li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="cine-arrive">
-  <section class="frame hero" data-mark="room">
-    <div class="frame-copy">
-      <p class="label">A private room</p>
-      <h1 class="display"><span>The Big</span><span>Dinner</span></h1>
-      <p class="hero-dek">It is a bet on people.</p>
-      <div class="invite-stack">
-        <button class="invite-btn invite-btn-lg js-open-invite" type="button">Request an Invitation</button>
-        <a class="community-btn invite-btn-lg" href="https://chat.whatsapp.com/LegheubyQ4JIOW3Tu0Rpbq" target="_blank" rel="noopener noreferrer">Join Community Announcements</a>
-      </div>
-    </div>
-  </section>
-    <div class="film-frame">
-      <video class="film-video" id="featureFilm" muted loop playsinline preload="metadata" poster="/assets/film/tbd-film-poster.jpg" width="1280" height="720">
-        <source src="/assets/film/tbd-film.mp4" type="video/mp4">
-      </video>
-      <button class="film-sound" type="button" aria-pressed="false" aria-controls="featureFilm">Sound: Off</button>
-    </div>
-  </div>
-
-  <section class="film" data-mark="films">
-    <div class="film-frame" id="speechFrame">
-      <video class="film-video" id="speechFilm" muted loop playsinline preload="metadata" poster="/assets/film/speech-film-v2-poster-port.jpg" width="1280" height="914">
-        <source src="/assets/film/speech-film-v2.mp4" type="video/mp4">
-      </video>
-      <button class="film-sound" type="button" aria-pressed="false" aria-controls="speechFilm">Sound: Off</button>
-    </div>
+  <div class="journey-open">
+  <section class="journey-hero" data-mark="discover">
+    <p class="wordmark">The Big Dinner</p>
+    <p class="label">A private room</p>
+    <h1 class="display"><span>The Big</span><span>Dinner</span></h1>
+    <p class="hero-dek">It is a bet on people.</p>
   </section>
 
-  <section class="paper-frame" id="philosophy" data-mark="philosophy">
+  <section class="journey-film" id="introduction" tabindex="-1" data-mark="understand">
+    <p class="label">The Introduction</p>
+    <h2 class="headline">Watch this before anything else.</h2>
+    <p class="journey-film-meta" id="filmDuration">Duration: 1 minute 50 seconds.</p>
+    <p class="journey-film-meta">Captions are burned into the film. Playback begins only when chosen. Sound does not start on its own.</p>
+    <div class="journey-film-frame">
+      <video id="explainerFilm" controls playsinline preload="metadata" poster="/assets/film/explainer-poster.jpg" width="1080" height="1920" aria-label="The Big Dinner introduction, with captions">
+        <source src="/assets/film/explainer.mp4" type="video/mp4">
+      </video>
+      <button class="journey-play" id="explainerPlay" type="button">Play the introduction</button>
+    </div>
+    <p class="journey-note">Understanding must precede access. Watch the introduction, read the philosophy and the six house rules, then demonstrate that the standard is clear.</p>
+    <div class="invite-stack">
+      <button class="invite-btn invite-btn-lg js-journey-cta" type="button">Begin the Introduction</button>
+      <a class="community-btn invite-btn-lg" href="https://chat.whatsapp.com/LegheubyQ4JIOW3Tu0Rpbq" target="_blank" rel="noopener noreferrer">Join Community Announcements</a>
+    </div>
+  </section>
+  </div>
+
+  <section class="paper-frame journey-section" id="philosophy" tabindex="-1" data-mark="philosophy">
     <div class="wrap split">
       <div>
-        <p class="label reveal">The Philosophy</p>
-        <h2 class="headline reveal">This is not a<br><em>networking event.</em></h2>
+        <p class="label">The Philosophy</p>
+        <h2 class="headline">This is not a<br><em>networking event.</em></h2>
         <div class="prose">
-          <p class="reveal">The Big Dinner is a closed room. Convened privately, once each month. Every guest is chosen with intention, for the texture of their thinking, the weight of their experience, and the quality of their presence.</p>
-          <p class="reveal">No pitches. No elevator lines. No business cards. What happens instead is rarer: conversation that moves, ideas that collide, and friendships that do not require a transaction to begin.</p>
-          <p class="reveal" id="philosophyLine">This is how we used to do it. Before the world taught us to be useful before we were real.</p>
+          <p>The Big Dinner is a closed room. Convened privately, once each month. Every guest is chosen with intention, for the texture of their thinking, the weight of their experience, and the quality of their presence.</p>
+          <p>No pitches. No elevator lines. No business cards. What happens instead is rarer: conversation that moves, ideas that collide, and friendships that do not require a transaction to begin.</p>
+          <p id="philosophyLine">This is how we used to do it. Before the world taught us to be useful before we were real.</p>
         </div>
       </div>
-      <p class="aside reveal">
-        <span class="aside-mark" id="crest" tabindex="0">TBD</span>
+      <p class="aside">
+        <span class="aside-mark" id="crest">TBD</span>
         <span class="label">Estd. 2025</span>
       </p>
-      <button class="keepsake" type="button" id="keepsake" aria-pressed="false">
-        <span class="keepsake-seal" aria-hidden="true"></span>
-        <span class="keepsake-word">A small mark</span>
-      </button>
     </div>
   </section>
 
-  <section class="poster-run" aria-label="Posters">
-    <figure class="poster-run-item">
-      <button class="poster-open js-open-invite" type="button">
-        <picture>
-          <source media="(min-width: 760px)" srcset="/assets/posters/poster-1-banner.jpg">
-          <img src="/assets/posters/poster-1-4x5.jpg" width="1600" height="2000" alt="Geography. Request an Invitation." decoding="async">
-        </picture>
-      </button>
-    </figure>
-  </section>
-
-  <section class="reels" aria-labelledby="reelsLabel">
-    <p class="label" id="reelsLabel">The Reels</p>
-    <div class="reel-grid">
-      <button class="reel-tile" type="button" aria-label="Delhi, first anniversary">
-        <video muted loop playsinline preload="metadata" poster="/assets/reels/delhi-first-anniversary-poster.jpg" width="720" height="1280">
-          <source src="/assets/reels/delhi-first-anniversary.mp4" type="video/mp4">
-        </video>
-      </button>
-      <button class="reel-tile" type="button" aria-label="Delhi, arrival">
-        <video muted loop playsinline preload="metadata" poster="/assets/reels/delhi-arrival-one-year-poster.jpg" width="720" height="1280">
-          <source src="/assets/reels/delhi-arrival-one-year.mp4" type="video/mp4">
-        </video>
-      </button>
-      <button class="reel-tile" type="button" aria-label="Delhi, the first year">
-        <video muted loop playsinline preload="metadata" poster="/assets/reels/delhi-guests-first-year-poster.jpg" width="720" height="1280">
-          <source src="/assets/reels/delhi-guests-first-year.mp4" type="video/mp4">
-        </video>
-      </button>
-      <button class="reel-tile" type="button" aria-label="Delhi">
-        <video muted loop playsinline preload="metadata" poster="/assets/reels/delhi-poster.jpg" width="720" height="1280">
-          <source src="/assets/reels/delhi.mp4" type="video/mp4">
-        </video>
-      </button>
-      <button class="reel-tile" type="button" aria-label="Hyderabad">
-        <video muted loop playsinline preload="metadata" poster="/assets/reels/hyderabad-poster.jpg" width="720" height="1280">
-          <source src="/assets/reels/hyderabad.mp4" type="video/mp4">
-        </video>
-      </button>
-      <button class="reel-tile" type="button" aria-label="London">
-        <video muted loop playsinline preload="metadata" poster="/assets/reels/london-poster.jpg" width="720" height="1280">
-          <source src="/assets/reels/london.mp4" type="video/mp4">
-        </video>
-      </button>
-      <button class="reel-tile" type="button" aria-label="The door is slightly ajar">
-        <video muted loop playsinline preload="metadata" poster="/assets/reels/the-door-poster.jpg" width="720" height="406">
-          <source src="/assets/reels/the-door.mp4" type="video/mp4">
-        </video>
-      </button>
-      <button class="reel-tile" type="button" aria-label="Request an Invitation">
-        <video muted loop playsinline preload="metadata" poster="/assets/reels/wes-anderson-invitation-poster.jpg" width="720" height="1280">
-          <source src="/assets/reels/wes-anderson-invitation.mp4" type="video/mp4">
-        </video>
-      </button>
-      <button class="reel-tile" type="button" aria-label="Strangers who leave as friends">
-        <video muted loop playsinline preload="metadata" poster="/assets/reels/strangers-to-friends-poster.jpg" width="720" height="406">
-          <source src="/assets/reels/strangers-to-friends.mp4" type="video/mp4">
-        </video>
-      </button>
-    </div>
-  </section>
-
-  <section class="frame">
-    <div class="frame-copy">
-      <p class="label reveal">The room</p>
-      <h2 class="display reveal">The room.</h2>
-    </div>
-  </section>
-
-  <section class="sheet" id="rules" data-mark="standard">
+  <section class="sheet journey-section" id="rules" tabindex="-1" data-mark="standard">
     <div class="wrap">
       <div class="section-intro">
-        <p class="label reveal">The Standard</p>
-        <h2 class="headline reveal">What the room<br><em>requires of you</em></h2>
+        <p class="label">The Standard</p>
+        <h2 class="headline">What the room<br><em>requires</em></h2>
+        <p class="journey-note">These six house rules remain here for review.</p>
       </div>
       <ol class="rules">
-        <li class="rule reveal">
+        <li class="rule">
           <span class="rule-no">01</span>
           <h3 class="rule-title">Selection</h3>
-          <p>Participation is extended by invitation only. Every name in this room is chosen deliberately. Our criteria are not disclosed.</p>
+          <p>Participation is extended by invitation only. Every name in this room is chosen deliberately. Guests are chosen for the depth, thought, and substance of their written responses. The criteria are not disclosed.</p>
         </li>
-        <li class="rule reveal">
+        <li class="rule">
           <span class="rule-no">02</span>
           <h3 class="rule-title">Dress</h3>
           <p>Men: a suit. Women: cocktail attire. No exceptions. The room has an aesthetic. You are part of it the moment you walk in.</p>
         </li>
-        <li class="rule reveal">
+        <li class="rule">
           <span class="rule-no">03</span>
           <h3 class="rule-title">RSVP</h3>
-          <p>Confirm or decline. Ghosting is a choice, and it will be treated as one. Silence results in permanent removal from all cities.</p>
+          <p>Confirm or decline. Ghosting is a choice, and it will be treated as one. Silence and ghosting result in permanent removal across every city and country, without exception.</p>
         </li>
-        <li class="rule reveal">
+        <li class="rule">
           <span class="rule-no">04</span>
-          <h3 class="rule-title">Participation Fee</h3>
-          <p>A participation fee applies. It is the filter that separates those who understand the value of a room from those who do not.</p>
+          <h3 class="rule-title">Tariff</h3>
+          <p>A participation tariff applies upon selection. It is a filter of intent, separating those who understand the value of a room from those who do not.</p>
         </li>
-        <li class="rule reveal">
+        <li class="rule">
           <span class="rule-no">05</span>
           <h3 class="rule-title">The Evening</h3>
-          <p>Food and beverages are settled individually with the venue. You are among equals. The conversation is the hospitality.</p>
+          <p>Food and beverages are settled individually. Guests are among equals. The conversation is the hospitality.</p>
         </li>
-        <li class="rule reveal">
+        <li class="rule">
           <span class="rule-no">06</span>
           <h3 class="rule-title">Conduct</h3>
-          <p>The quality of the evening is only ever as good as the people in the room. This is how we protect that.</p>
+          <p>The quality of the evening is only ever as good as the people in the room. This is how that is protected.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="frame">
-    <div class="frame-copy">
-      <p class="label reveal">The evening</p>
-      <h2 class="headline reveal">The conversation is the hospitality.</h2>
+  <section class="sheet journey-section" id="comprehension" tabindex="-1" data-mark="comprehension">
+    <div class="wrap-narrow">
+      <p class="label">Comprehension</p>
+      <h2 class="headline">Show that the<br><em>standard is clear.</em></h2>
+      <p class="journey-note">Four questions. The house rules remain above. A missed answer returns the question. Nothing here is timed.</p>
+      <p class="journey-progress" id="comprehensionProgress">1 of 4</p>
+      <h3 class="journey-ask" id="comprehensionAsk">What is The Big Dinner fundamentally about?</h3>
+      <div class="journey-answers" id="comprehensionAnswers"></div>
+      <p class="journey-guide" id="comprehensionGuide" hidden>That answer does not match the house rules. Review the standard above, then choose again.</p>
+      <p class="journey-note" id="comprehensionDone" hidden>The four answers are complete. Acknowledgement comes next.</p>
     </div>
   </section>
 
-  <section class="lineage" id="chronicles" data-mark="lineage">
+  <section class="sheet journey-section" id="acknowledgement" tabindex="-1" hidden>
+    <div class="wrap-narrow">
+      <p class="label">Acknowledgement</p>
+      <h2 class="headline">Confirm the<br><em>understanding.</em></h2>
+      <label class="journey-ack" for="ackCheck">
+        <input id="ackCheck" type="checkbox">
+        <span>I have watched the introduction, read the philosophy and the six house rules, and I understand what this room requires.</span>
+      </label>
+      <button class="btn" id="ackConfirm" type="button" disabled>Confirm acknowledgement</button>
+    </div>
+  </section>
+
+  <section class="sheet invite journey-section" id="invitation" tabindex="-1" data-mark="invitation">
+    <div class="wrap-narrow">
+      <p class="label">The Invitation</p>
+      <h2 class="headline">Request an<br>Invitation</h2>
+      <p class="prose">A request signals interest only. It does not constitute an invitation. Those selected will be contacted directly.</p>
+      <p class="journey-lock" id="inviteLockNote">Invitation access remains closed until the introduction, the house rules, the four questions, and the acknowledgement are complete.</p>
+      <div class="invite-stack">
+        <button class="invite-btn invite-btn-lg js-journey-cta" type="button">Begin the Introduction</button>
+        <a class="community-btn invite-btn-lg" href="https://chat.whatsapp.com/LegheubyQ4JIOW3Tu0Rpbq" target="_blank" rel="noopener noreferrer">Join Community Announcements</a>
+      </div>
+      <div class="field" id="inviteCityPanel" hidden>
+        <label class="sr" for="pageCitySelect">City</label>
+        <select id="pageCitySelect">
+          <option value="">Select a city</option>
+          <option value="delhi">Delhi</option>
+          <option value="bombay">Bombay</option>
+          <option value="london">London</option>
+          <option value="bengaluru">Bengaluru</option>
+          <option value="hyderabad">Hyderabad</option>
+          <option value="pune">Pune</option>
+          <option value="dubai">Dubai</option>
+          <option value="gurgaon">Gurgaon</option>
+        </select>
+        <button class="btn" id="pageCityContinue" type="button">Continue</button>
+      </div>
+      <div class="invite-links is-locked" id="inviteLinks">
+        <a class="btn-line" data-city="delhi" href="https://forms.gle/zVchUBLogxfGeH5g6" target="_blank" rel="noopener noreferrer">Request an Invitation for Delhi</a>
+        <a class="btn-line" data-city="bombay" href="https://forms.gle/Am7Z96A1Ur1ZHF2X6" target="_blank" rel="noopener noreferrer">Request an Invitation for Bombay</a>
+        <a class="btn-line" data-city="london" href="https://docs.google.com/forms/d/e/1FAIpQLSdZrsP5Gd6toGWuQ10uEYVDx4f6BnMFgIyjZlvAX9X7suuwQA/viewform" target="_blank" rel="noopener noreferrer">Request an Invitation for London</a>
+        <a class="btn-line" data-city="hyderabad" href="https://forms.gle/maV5MoNA5wGTWkjZ9" target="_blank" rel="noopener noreferrer">Request an Invitation for Hyderabad</a>
+        <a class="btn-line" data-city="pune" href="https://forms.gle/kmytu8kWLQKz9DLH8" target="_blank" rel="noopener noreferrer">Request an Invitation for Pune</a>
+        <a class="btn-line" data-city="dubai" href="https://forms.gle/59dfvTV3jtLq1ws26" target="_blank" rel="noopener noreferrer">Request an Invitation for The Big Dinner</a>
+        <a class="btn-line" data-city="gurgaon" href="https://forms.gle/crgWDVsHNKjjUZ336" target="_blank" rel="noopener noreferrer">Request an Invitation for Gurgaon</a>
+        <a class="btn-line" data-city="bengaluru" href="https://docs.google.com/forms/d/e/1FAIpQLSeOmRzh8oDVehdVauDcbmUsJTYla-mTBYo_91mjRAtQsW8XYw/viewform?usp=send_form" target="_blank" rel="noopener noreferrer">Request an Invitation for Bengaluru</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lineage journey-section" id="chronicles" data-mark="lineage">
     <div class="wrap">
       <div class="section-intro">
-        <p class="label reveal">The Lineage</p>
-        <h2 class="headline reveal">21 editions held.<br><em>So far.</em></h2>
-      </div>
-      <div class="edition-count" id="editionCount">
-        <p class="edition-total"><span data-to="21" data-total>21</span></p>
-        <ul class="edition-cities">
-          <li><span data-to="6">6</span> Bombay</li>
-          <li><span data-to="3">3</span> Hyderabad</li>
-          <li><span data-to="1">1</span> London</li>
-          <li><span data-to="11">11</span> Delhi</li>
-        </ul>
+        <p class="label">The Lineage</p>
+        <h2 class="headline">21 editions held.<br><em>So far.</em></h2>
       </div>
       <ol class="chapters">
-        <li class="chapter reveal"><span class="chapter-no">I</span><span class="chapter-date">October 2025</span><span class="chapter-place">Blue Bar, New Delhi</span></li>
-        <li class="chapter reveal"><span class="chapter-no">II</span><span class="chapter-date">November 2025</span><span class="chapter-place">Megu, The Leela Palace, New Delhi</span></li>
-        <li class="chapter reveal"><span class="chapter-no">III</span><span class="chapter-date">December 2025</span><span class="chapter-place">Megu, The Leela Palace, New Delhi</span></li>
-        <li class="chapter reveal"><span class="chapter-no">IV</span><span class="chapter-date">January 2026</span><span class="chapter-place">The Imperial Hotel, New Delhi</span></li>
-        <li class="chapter reveal"><span class="chapter-no">V</span><span class="chapter-date">February 2026</span><span class="chapter-place">Shangri-La Eros, New Delhi</span></li>
-        <li class="chapter reveal"><span class="chapter-no">VI</span><span class="chapter-date">March 2026</span><span class="chapter-place">Ottimo, ITC Maurya, New Delhi</span></li>
-        <li class="chapter reveal"><span class="chapter-no">VII</span><span class="chapter-date">April 2026</span><span class="chapter-place">Harbour Bar, Bombay</span></li>
-        <li class="chapter reveal"><span class="chapter-no">VIII</span><span class="chapter-date">April 2026</span><span class="chapter-place">Shangri-La Hotel, Delhi</span></li>
+        <li class="chapter"><span class="chapter-no">I</span><span class="chapter-date">October 2025</span><span class="chapter-place">Blue Bar, New Delhi</span></li>
+        <li class="chapter"><span class="chapter-no">II</span><span class="chapter-date">November 2025</span><span class="chapter-place">Megu, The Leela Palace, New Delhi</span></li>
+        <li class="chapter"><span class="chapter-no">III</span><span class="chapter-date">December 2025</span><span class="chapter-place">Megu, The Leela Palace, New Delhi</span></li>
+        <li class="chapter"><span class="chapter-no">IV</span><span class="chapter-date">January 2026</span><span class="chapter-place">The Imperial Hotel, New Delhi</span></li>
+        <li class="chapter"><span class="chapter-no">V</span><span class="chapter-date">February 2026</span><span class="chapter-place">Shangri-La Eros, New Delhi</span></li>
+        <li class="chapter"><span class="chapter-no">VI</span><span class="chapter-date">March 2026</span><span class="chapter-place">Ottimo, ITC Maurya, New Delhi</span></li>
+        <li class="chapter"><span class="chapter-no">VII</span><span class="chapter-date">April 2026</span><span class="chapter-place">Harbour Bar, Bombay</span></li>
+        <li class="chapter"><span class="chapter-no">VIII</span><span class="chapter-date">April 2026</span><span class="chapter-place">Shangri-La Hotel, Delhi</span></li>
       </ol>
     </div>
   </section>
 
-  <section class="archive">
+  <section class="archive journey-section">
     <div class="wrap">
       <div class="archive-head">
         <div>
-          <p class="label reveal">Earlier evenings</p>
-          <h2 class="headline reveal">21 editions held.<br><em>Captured.</em></h2>
+          <p class="label">Earlier evenings</p>
+          <h2 class="headline">21 editions held.<br><em>Captured.</em></h2>
         </div>
-        <a class="link-quiet reveal" href="/gallery.html">View all</a>
+        <a class="link-quiet" href="/gallery.html">View all</a>
       </div>
     </div>
     <div class="mosaic mosaic-a">
@@ -263,43 +221,6 @@ fbq('track', 'PageView');
         <figcaption>
           <span class="label">Chapter V · Feb 2026</span>
           <span class="shot-title">Shangri-La Eros, New Delhi</span>
-        </figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/Grazia.jpeg" alt="The Big Dinner, as seen in Grazia" loading="lazy" decoding="async">
-        <figcaption>
-          <span class="label">As seen in Grazia</span>
-          <span class="shot-title">The Room.</span>
-        </figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/innecircle3.jpeg" alt="The Big Dinner" loading="lazy" decoding="async">
-        <figcaption>
-          <span class="label">Chapter III · Dec 2025</span>
-          <span class="shot-title">The Experiment.</span>
-        </figcaption>
-      </figure>
-    </div>
-    <div class="mosaic mosaic-b">
-      <figure class="shot">
-        <img src="/itcmaurya.jpeg" alt="The Big Dinner at ITC Maurya, Delhi" loading="lazy" decoding="async">
-        <figcaption>
-          <span class="label">Chapter VI · Mar 2026</span>
-          <span class="shot-title">ITC Maurya, Delhi</span>
-        </figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/jan1.jpeg" alt="The Big Dinner at The Imperial, Delhi" loading="lazy" decoding="async">
-        <figcaption>
-          <span class="label">Chapter IV · Jan 2026</span>
-          <span class="shot-title">The Imperial, Delhi</span>
-        </figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/dec11.jpeg" alt="The Big Dinner at The Leela Palace, Delhi" loading="lazy" decoding="async">
-        <figcaption>
-          <span class="label">Chapter III · Dec 2025</span>
-          <span class="shot-title">The Leela Palace, Delhi</span>
         </figcaption>
       </figure>
       <figure class="shot">
@@ -312,189 +233,11 @@ fbq('track', 'PageView');
     </div>
   </section>
 
-  <section class="frame" id="cities" data-art data-mark="cities">
-    <picture class="art">
-      <source type="image/webp" srcset="/assets/art/six-cities-one-room-16x9.webp">
-      <img src="/assets/art/six-cities-one-room-16x9.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-    </picture>
-    <div class="frame-scrim"></div>
+  <section class="frame city-card" data-city="dubai">
     <div class="frame-copy">
-      <p class="label">Where we gather</p>
-      <h2 class="display art-title"><span>Seven cities.</span> <span>One room.</span></h2>
-    </div>
-  </section>
-
-  <section class="frame city-card" data-art data-city="delhi">
-    <div class="city-flip">
-      <div class="city-flip-inner">
-        <div class="city-back" aria-hidden="true"><span class="city-seal"></span></div>
-        <picture class="art">
-          <source type="image/webp" srcset="/assets/art/city-delhi-16x9.webp">
-          <img src="/assets/art/city-delhi-16x9.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-        </picture>
-      </div>
-    </div>
-    <div class="frame-scrim"></div>
-    <div class="frame-copy">
-      <h3 class="display art-title">Delhi</h3>
-      <p class="city-status">11 editions held. The 12th edition is over.</p>
-      <p class="city-when" hidden></p>
-    </div>
-  </section>
-
-  <section class="frame city-card" data-art data-city="bombay">
-    <div class="city-flip">
-      <div class="city-flip-inner">
-        <div class="city-back" aria-hidden="true"><span class="city-seal"></span></div>
-        <picture class="art">
-          <source type="image/webp" srcset="/assets/art/city-bombay-16x9.webp">
-          <img src="/assets/art/city-bombay-16x9.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-        </picture>
-      </div>
-    </div>
-    <div class="frame-scrim"></div>
-    <div class="frame-copy">
-      <h3 class="display art-title">Bombay</h3>
-      <p class="city-status">6 editions held.</p>
-      <p class="city-when" data-date="2026-11-21" hidden></p>
-    </div>
-  </section>
-
-  <section class="frame city-card" data-art data-city="london">
-    <div class="city-flip">
-      <div class="city-flip-inner">
-        <div class="city-back" aria-hidden="true"><span class="city-seal"></span></div>
-        <picture class="art">
-          <source type="image/webp" srcset="/assets/art/city-london-16x9.webp">
-          <img src="/assets/art/city-london-16x9.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-        </picture>
-      </div>
-    </div>
-    <div class="frame-scrim"></div>
-    <div class="frame-copy">
-      <h3 class="display art-title">London</h3>
-      <p class="city-status">1 edition held.</p>
-    </div>
-  </section>
-
-  <section class="frame city-card" data-art data-city="bengaluru">
-    <div class="city-flip">
-      <div class="city-flip-inner">
-        <div class="city-back" aria-hidden="true"><span class="city-seal"></span></div>
-        <picture class="art">
-          <source type="image/webp" srcset="/assets/art/city-bengaluru-16x9.webp">
-          <img src="/assets/art/city-bengaluru-16x9.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-        </picture>
-      </div>
-    </div>
-    <div class="frame-scrim"></div>
-    <div class="frame-copy">
-      <h3 class="display art-title">Bengaluru</h3>
-      <p class="city-status">Active</p>
-    </div>
-  </section>
-
-  <section class="frame city-card" data-art data-city="hyderabad">
-    <div class="city-flip">
-      <div class="city-flip-inner">
-        <div class="city-back" aria-hidden="true"><span class="city-seal"></span></div>
-        <picture class="art">
-          <source type="image/webp" srcset="/assets/art/city-hyderabad-16x9.webp">
-          <img src="/assets/art/city-hyderabad-16x9.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-        </picture>
-      </div>
-    </div>
-    <div class="frame-scrim"></div>
-    <div class="frame-copy">
-      <h3 class="display art-title">Hyderabad</h3>
-      <p class="city-status">3 editions held.</p>
-      <p class="city-when" data-date="2026-11-20" hidden></p>
-    </div>
-  </section>
-
-  <section class="frame city-card" data-art data-city="pune">
-    <div class="city-flip">
-      <div class="city-flip-inner">
-        <div class="city-back" aria-hidden="true"><span class="city-seal"></span></div>
-        <picture class="art">
-          <source type="image/webp" srcset="/assets/art/city-pune-16x9.webp">
-          <img src="/assets/art/city-pune-16x9.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-        </picture>
-      </div>
-    </div>
-    <div class="frame-scrim"></div>
-    <div class="frame-copy">
-      <h3 class="display art-title">Pune</h3>
-      <p class="city-status">Active</p>
-    </div>
-  </section>
-
-  <section class="frame city-card" data-art data-city="dubai">
-    <div class="city-flip">
-      <div class="city-flip-inner">
-        <div class="city-back" aria-hidden="true"><span class="city-seal"></span></div>
-        <picture class="art">
-          <source type="image/webp" srcset="/assets/art/city-dubai-16x9.webp">
-          <img src="/assets/art/city-dubai-16x9.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <a class="invite-btn city-card-invite" href="https://forms.gle/59dfvTV3jtLq1ws26" target="_blank" rel="noopener noreferrer">Request an Invitation for The Big Dinner</a>
-    </div>
-    <div class="frame-scrim"></div>
-    <div class="frame-copy">
-      <h3 class="display art-title">Dubai</h3>
+      <h3 class="display">Dubai</h3>
       <p class="city-status">Dubai, Saturday 5 December.</p>
-    </div>
-  </section>
-
-  <section class="sheet guest-quiz" id="guestQuiz">
-    <div class="wrap-narrow">
-      <p class="label">The guest</p>
-      <h2 class="headline">Which Big Dinner guest<br><em>are you?</em></h2>
-      <div id="guestQuizBody" hidden>
-        <p class="guest-step" id="guestStep"></p>
-        <p class="guest-ask" id="guestAsk"></p>
-        <div class="guest-answers" id="guestAnswers"></div>
-        <button class="btn-line guest-back" type="button" id="guestBack" hidden>Back</button>
-        <article class="guest-card" id="guestCard" hidden tabindex="-1">
-          <p class="guest-kicker">You are</p>
-          <h3 class="guest-name" id="guestName"></h3>
-          <p class="guest-signature" id="guestSignature"></p>
-          <p class="guest-kicker">Strengths</p>
-          <ul class="guest-traits" id="guestStrengths"></ul>
-          <p class="guest-kicker">In the room</p>
-          <p class="guest-room" id="guestRoom"></p>
-          <p class="guest-click">You click with <span id="guestClick"></span>.</p>
-          <button class="btn-line" type="button" id="guestShare">Share this</button>
-          <p class="guest-copied" id="guestCopied" hidden>Copied</p>
-          <button class="btn-line guest-again" type="button" id="guestAgain">Begin again</button>
-          <div class="invite-stack">
-            <button class="invite-btn js-open-invite" type="button">Request an Invitation</button>
-            <a class="community-btn" href="https://chat.whatsapp.com/LegheubyQ4JIOW3Tu0Rpbq" target="_blank" rel="noopener noreferrer">Join Community Announcements</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sheet invite" id="apply" data-mark="invitation">
-    <div class="wrap-narrow">
-      <p class="goal-line" id="goalLine" hidden>The length of the room.</p>
-      <h2 class="headline reveal">Request an<br>Invitation</h2>
-      <p class="prose reveal">Submitting signals interest only. It does not constitute an invitation. Those selected will be contacted directly.</p>
-      <div class="invite-stack reveal">
-        <button class="invite-btn invite-btn-lg js-open-invite" type="button">Request an Invitation</button>
-        <a class="community-btn invite-btn-lg" href="https://chat.whatsapp.com/LegheubyQ4JIOW3Tu0Rpbq" target="_blank" rel="noopener noreferrer">Join Community Announcements</a>
-      </div>
-      <div class="invite-links reveal">
-        <a class="btn-line" data-city="delhi" href="https://forms.gle/zVchUBLogxfGeH5g6" target="_blank" rel="noopener noreferrer">Apply for Delhi</a>
-        <a class="btn-line" data-city="bombay" href="https://forms.gle/Am7Z96A1Ur1ZHF2X6" target="_blank" rel="noopener noreferrer">Apply for Bombay</a>
-        <a class="btn-line" data-city="london" href="https://docs.google.com/forms/d/e/1FAIpQLSdZrsP5Gd6toGWuQ10uEYVDx4f6BnMFgIyjZlvAX9X7suuwQA/viewform" target="_blank" rel="noopener noreferrer">Apply for London</a>
-        <a class="btn-line" data-city="hyderabad" href="https://forms.gle/maV5MoNA5wGTWkjZ9" target="_blank" rel="noopener noreferrer">Apply for Hyderabad</a>
-        <a class="btn-line" data-city="pune" href="https://forms.gle/kmytu8kWLQKz9DLH8" target="_blank" rel="noopener noreferrer">Request an Invitation for Pune</a>
-        <a class="btn-line" data-city="dubai" href="https://forms.gle/59dfvTV3jtLq1ws26" target="_blank" rel="noopener noreferrer">Request an Invitation for The Big Dinner</a>
-        <a class="btn-line" data-city="gurgaon" href="https://forms.gle/crgWDVsHNKjjUZ336" target="_blank" rel="noopener noreferrer">Request an Invitation for Gurgaon</a>
-      </div>
+      <a class="invite-btn city-card-invite" data-city="dubai" href="https://forms.gle/59dfvTV3jtLq1ws26" target="_blank" rel="noopener noreferrer">Request an Invitation for The Big Dinner</a>
     </div>
   </section>
 </main>
@@ -525,16 +268,9 @@ fbq('track', 'PageView');
   <button class="scrim-close" type="button" tabindex="-1" aria-hidden="true"></button>
   <button id="closeOverlay" class="overlay-close" type="button">Close</button>
   <div class="overlay-page" id="pickerCity">
-    <div class="step-progress" data-step-dots aria-hidden="true">
-      <span class="dot is-on" data-dot="1"></span>
-      <span class="dot-line"></span>
-      <span class="dot" data-dot="2"></span>
-      <span class="dot-line"></span>
-      <span class="dot" data-dot="3"></span>
-    </div>
-    <p class="label">Step 1 of 3</p>
+    <p class="label">City</p>
     <h2 class="headline" id="overlayTitle">Where would you like<br><em>to join the room?</em></h2>
-    <p class="overlay-note">Select your city to continue.</p>
+    <p class="overlay-note">Select a city to continue.</p>
     <div class="field">
       <label class="sr" for="citySelect">City</label>
       <select id="citySelect">
@@ -551,76 +287,19 @@ fbq('track', 'PageView');
     </div>
     <button class="btn" id="cityContinue" type="button">Continue</button>
   </div>
-  <div class="overlay-page" id="pickerApply" hidden>
-    <div class="step-progress" data-step-dots aria-hidden="true">
-      <span class="dot" data-dot="1"></span>
-      <span class="dot-line"></span>
-      <span class="dot" data-dot="2"></span>
-      <span class="dot-line"></span>
-      <span class="dot is-on" data-dot="3"></span>
-    </div>
-    <p class="label">Step 3 of 3</p>
-    <h2 class="headline" id="applyTitle">You are applying for<br><em id="selectedCityDisplay"></em></h2>
-    <p class="overlay-note">Answer honestly. That is the only criterion that matters.</p>
+  <div class="overlay-page" id="pickerForm" hidden>
+    <p class="label">The form</p>
+    <h2 class="headline" id="formTitle">Invitation for<br><em id="selectedCityDisplay"></em></h2>
+    <p class="overlay-note">The written responses are what matter.</p>
     <div class="overlay-actions">
-      <button class="btn-line" id="applyBack" type="button">Back</button>
+      <button class="btn-line" id="formBack" type="button">Back</button>
       <a id="formLink" class="btn" href="#" target="_blank" rel="noopener noreferrer">Open the Form</a>
     </div>
   </div>
 </div>
 
-<div id="formNotice" class="form-notice" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="noticeTitle" hidden tabindex="-1">
-  <button class="form-notice-backdrop" type="button" tabindex="-1" aria-hidden="true"></button>
-  <div class="form-notice-panel">
-    <button class="form-notice-close" type="button">Close</button>
-    <div class="form-notice-body" data-lenis-prevent data-lenis-prevent-touch>
-      <p class="notice-read-first" id="noticeTitle">THREE THINGS MATTER: COURTESY. TARIFF. SERIOUSNESS.</p>
-      <div class="notice-step" id="noticeStep" hidden>
-        <div class="step-progress" data-step-dots aria-hidden="true">
-          <span class="dot" data-dot="1"></span>
-          <span class="dot-line"></span>
-          <span class="dot is-on" data-dot="2"></span>
-          <span class="dot-line"></span>
-          <span class="dot" data-dot="3"></span>
-        </div>
-        <p class="label">Step 2 of 3</p>
-      </div>
-      <h2 class="notice-dress">COURTESY</h2>
-      <p>An invitation is an invitation, not an obligation. If you wish to attend, you are welcome. If you do not, that is equally acceptable. What is not acceptable is silence. Failure to respond, or the discourtesy of ghosting, will result in permanent blacklisting from every future edition of The Big Dinner, across every city and country, without exception.</p>
-      <h2 class="notice-dress">TARIFF</h2>
-      <p>A tariff of <span id="noticeTariffAmount">₹5,000</span> applies to those selected. The Big Dinner is not a commercial venture. The tariff contributes towards the operational costs of organising an event of this standard. It also serves a purpose beyond the financial: a psychological filter, separating those who genuinely intend to attend from those attracted merely by the appearance of something fancy.</p>
-      <h2 class="notice-dress">SERIOUSNESS</h2>
-      <p>The Big Dinner is neither a founder community nor a networking event. We are largely indifferent to how much money you make or what title you hold. What matters to us is the depth, thought and substance of your answers to the questions in the application form. Your designation may open doors elsewhere. Here, your answers do the talking.</p>
-      <span id="noticeEnd" class="notice-end" aria-hidden="true"></span>
-    </div>
-    <div class="form-notice-bar">
-      <button class="btn-line" id="noticeBack" type="button" hidden>Back</button>
-      <div class="read-slot" id="readSlot">
-        <p class="read-hint" id="readHint">Scroll to read the full note</p>
-        <label class="read-check" for="noticeRead" hidden>
-          <input id="noticeRead" type="checkbox" disabled>
-          <span class="read-box" aria-hidden="true"></span>
-          I have read this
-        </label>
-      </div>
-      <button id="noticeContinue" class="btn" type="button" disabled>Continue</button>
-    </div>
-  </div>
-</div>
-
-<div class="reel-lightbox" id="reelLightbox" data-lenis-prevent hidden>
-  <button class="reel-lightbox-scrim" type="button" tabindex="-1" aria-hidden="true"></button>
-  <div class="reel-lightbox-panel" role="dialog" aria-modal="true" aria-label="The Reels">
-    <button class="reel-lightbox-close" type="button">Close</button>
-    <video class="reel-lightbox-video" muted loop playsinline></video>
-  </div>
-</div>
-
-<script src="/assets/vendor/gsap.min.js"></script>
-<script src="/assets/vendor/ScrollTrigger.min.js"></script>
-<script src="/assets/vendor/lenis.min.js"></script>
 <script src="/site.js"></script>
-<script src="/cine.js"></script>
+<script src="/journey.js"></script>
 <script>
   var audio = document.getElementById("ambientAudio");
   var soundToggle = document.getElementById("soundToggle");
@@ -643,411 +322,6 @@ fbq('track', 'PageView');
       playing = true;
     }).catch(function () {});
   });
-
-  var overlay = document.getElementById("cityOverlay");
-  var returnFocus = null;
-
-  var cityForms = {
-    delhi: "https://forms.gle/zVchUBLogxfGeH5g6",
-    bombay: "https://forms.gle/Am7Z96A1Ur1ZHF2X6",
-    london: "https://docs.google.com/forms/d/e/1FAIpQLSdZrsP5Gd6toGWuQ10uEYVDx4f6BnMFgIyjZlvAX9X7suuwQA/viewform",
-    bengaluru: "https://docs.google.com/forms/d/e/1FAIpQLSeOmRzh8oDVehdVauDcbmUsJTYla-mTBYo_91mjRAtQsW8XYw/viewform?usp=send_form",
-    hyderabad: "https://forms.gle/maV5MoNA5wGTWkjZ9",
-    pune: "https://forms.gle/kmytu8kWLQKz9DLH8",
-    dubai: "https://forms.gle/59dfvTV3jtLq1ws26",
-    gurgaon: "https://forms.gle/crgWDVsHNKjjUZ336"
-  };
-
-  var formNotice = document.getElementById("formNotice");
-  var noticeRead = document.getElementById("noticeRead");
-  var noticeContinue = document.getElementById("noticeContinue");
-  var noticeStep = document.getElementById("noticeStep");
-  var noticeBack = document.getElementById("noticeBack");
-  var noticeBody = formNotice.querySelector(".form-notice-body");
-  var noticeEnd = document.getElementById("noticeEnd");
-  var readSlot = document.getElementById("readSlot");
-  var readHint = document.getElementById("readHint");
-  var readLabel = formNotice.querySelector(".read-check");
-  var pendingFormUrl = "";
-  var pendingCity = "";
-  var noticeReturn = null;
-  var noticeMode = "direct";
-  var readReached = false;
-
-  function lockables() {
-    return [
-      document.querySelector("[data-nav]"),
-      document.getElementById("content"),
-      document.querySelector(".colophon"),
-      document.getElementById("soundToggle"),
-      overlay,
-      formNotice
-    ].filter(Boolean);
-  }
-
-  function setLocked(active) {
-    lockables().forEach(function (el) {
-      if (active && el !== active) el.setAttribute("inert", "");
-      else el.removeAttribute("inert");
-    });
-    var menuOpen = document.querySelector("[data-nav].is-open");
-    var shouldLock = !!(active || menuOpen);
-    document.documentElement.classList.toggle("is-modal", shouldLock);
-    document.body.classList.toggle("is-locked", shouldLock);
-  }
-
-  function focusables(root) {
-    return Array.prototype.filter.call(
-      root.querySelectorAll("a[href], button:not([disabled]):not([tabindex='-1']), select, textarea, input"),
-      function (el) {
-        if (el.closest("[hidden]")) return false;
-        return el.getClientRects().length > 0;
-      }
-    );
-  }
-
-  function showCityStep() {
-    document.getElementById("pickerCity").hidden = false;
-    document.getElementById("pickerApply").hidden = true;
-    overlay.setAttribute("aria-labelledby", "overlayTitle");
-  }
-
-  function showApplyStep() {
-    var select = document.getElementById("citySelect");
-    var option = select.options[select.selectedIndex];
-    document.getElementById("selectedCityDisplay").textContent = option ? option.text : "";
-    document.getElementById("formLink").setAttribute("href", cityForms[select.value]);
-    document.getElementById("pickerCity").hidden = true;
-    document.getElementById("pickerApply").hidden = false;
-    overlay.setAttribute("aria-labelledby", "applyTitle");
-  }
-
-  function openOverlay(event) {
-    if (event) event.preventDefault();
-    returnFocus = event && event.currentTarget ? event.currentTarget : document.querySelector(".invite-btn");
-    hideFormNotice();
-    resetNoticeGate();
-    showCityStep();
-    overlay.classList.add("is-open");
-    setLocked(overlay);
-    var select = document.getElementById("citySelect");
-    select.classList.remove("is-invalid");
-    select.focus();
-  }
-
-  function closeOverlay() {
-    overlay.classList.remove("is-open");
-    hideFormNotice();
-    resetNoticeGate();
-    showCityStep();
-    setLocked(null);
-    if (returnFocus && returnFocus.focus) returnFocus.focus();
-  }
-
-  document.querySelectorAll(".js-open-invite").forEach(function (el) {
-    el.addEventListener("click", openOverlay);
-  });
-  document.getElementById("closeOverlay").addEventListener("click", closeOverlay);
-  document.querySelectorAll(".scrim-close").forEach(function (button) {
-    button.addEventListener("click", function () {
-      if (overlay.classList.contains("is-open")) closeOverlay();
-    });
-  });
-  function setNoticeChrome(mode) {
-    noticeMode = mode === "picker" ? "picker" : "direct";
-    var picker = noticeMode === "picker";
-    noticeStep.hidden = !picker;
-    noticeBack.hidden = !picker;
-  }
-
-  function noticeFits() {
-    if (noticeBody.clientHeight < 80) return false;
-    return noticeBody.scrollHeight - noticeBody.clientHeight <= 4;
-  }
-
-  function noticeAtEnd() {
-    var last = noticeEnd.previousElementSibling;
-    if (!last) return false;
-    var text = last.getBoundingClientRect();
-    var box = noticeBody.getBoundingClientRect();
-    var remainder = noticeBody.scrollHeight - noticeBody.scrollTop - noticeBody.clientHeight;
-    return text.bottom >= box.top && text.bottom <= box.bottom + 4 && remainder <= 4;
-  }
-
-  function concealRead() {
-    readReached = false;
-    readSlot.classList.remove("is-ready");
-    readHint.hidden = false;
-    readHint.removeAttribute("aria-hidden");
-    readLabel.hidden = true;
-    noticeRead.disabled = true;
-    noticeRead.checked = false;
-    noticeContinue.disabled = true;
-  }
-
-  function revealRead() {
-    if (readReached && !readLabel.hidden) return;
-    readReached = true;
-    readLabel.hidden = false;
-    noticeRead.disabled = false;
-    readHint.setAttribute("aria-hidden", "true");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      readSlot.classList.add("is-ready");
-      return;
-    }
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        readSlot.classList.add("is-ready");
-      });
-    });
-  }
-
-  var gateFrame = 0;
-  function refreshReadGate() {
-    if (gateFrame) return;
-    gateFrame = requestAnimationFrame(function () {
-      gateFrame = 0;
-      if (!formNotice.classList.contains("is-open")) return;
-      if (noticeRead.checked) {
-        revealRead();
-        return;
-      }
-      if (readReached) return;
-      if (noticeFits() || noticeAtEnd()) revealRead();
-    });
-  }
-
-  function openFormNotice(url, from, mode) {
-    pendingFormUrl = url || "";
-    noticeReturn = from || null;
-    var city = "";
-    if (from && from.getAttribute) city = from.getAttribute("data-city") || "";
-    if (!city && from && from.value) city = from.value;
-    pendingCity = city;
-    var tariff = document.getElementById("noticeTariffAmount");
-    if (tariff) {
-      tariff.textContent = city === "dubai" ? "AED 500" : "\u20B95,000";
-    }
-    concealRead();
-    setNoticeChrome(mode);
-    if (noticeMode === "picker") {
-      document.getElementById("pickerCity").hidden = true;
-      document.getElementById("pickerApply").hidden = true;
-    }
-    formNotice.hidden = false;
-    formNotice.classList.add("is-open");
-    noticeBody.scrollTop = 0;
-    setLocked(formNotice);
-    formNotice.focus();
-    requestAnimationFrame(refreshReadGate);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshReadGate);
-  }
-
-  function hideFormNotice() {
-    formNotice.classList.remove("is-open");
-    formNotice.hidden = true;
-  }
-
-  function resetNoticeGate() {
-    concealRead();
-    pendingFormUrl = "";
-    pendingCity = "";
-    setNoticeChrome("direct");
-  }
-
-  function trackFormContinue(city) {
-    try {
-      var set = window.tbdReadUtms ? window.tbdReadUtms() : null;
-      function tag(key) {
-        var value = set && set[key] ? String(set[key]).trim() : "";
-        return value || "none";
-      }
-      var cityName = (city || "").trim() || "none";
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-      window.va("event", {
-        name: "FormContinue",
-        data: {
-          utm_content: tag("utm_content"),
-          utm_term: tag("utm_term"),
-          city: cityName.slice(0, 255),
-          utm_source: tag("utm_source"),
-          utm_medium: tag("utm_medium"),
-          utm_campaign: tag("utm_campaign")
-        }
-      });
-    } catch (err) {}
-  }
-
-  function isGoogleFormUrl(url) {
-    if (!url || url === "#") return false;
-    var parsed;
-    try { parsed = new URL(url, location.href); } catch (err) { return false; }
-    var host = parsed.hostname;
-    if (host === "forms.gle" || host === "www.forms.gle") return true;
-    if (host === "docs.google.com" || host === "forms.google.com") {
-      return parsed.pathname.indexOf("/forms/") === 0;
-    }
-    return false;
-  }
-
-  function cityFromFormLink(link) {
-    var city = link.getAttribute("data-city") || "";
-    if (!city && link.closest) {
-      var card = link.closest("[data-city]");
-      if (card) city = card.getAttribute("data-city") || "";
-    }
-    if (!city && link.id === "formLink") {
-      var select = document.getElementById("citySelect");
-      if (select) city = select.value || "";
-    }
-    return city;
-  }
-
-  function trackDirectFormOpen(event) {
-    if (event.defaultPrevented) return;
-    if (event.type === "click" && event.button !== 0) return;
-    var node = event.target;
-    if (!node || !node.closest) return;
-    var link = node.closest("a[href]");
-    if (!link || !isGoogleFormUrl(link.getAttribute("href"))) return;
-    if (event.type === "click" && link.closest(".invite-links")) return;
-    trackFormContinue(cityFromFormLink(link));
-  }
-
-  function closeFormNotice() {
-    var wasPicker = noticeMode === "picker";
-    hideFormNotice();
-    resetNoticeGate();
-    if (wasPicker && overlay.classList.contains("is-open")) {
-      showCityStep();
-      setLocked(overlay);
-      document.getElementById("citySelect").focus();
-      return;
-    }
-    setLocked(null);
-    if (noticeReturn && noticeReturn.focus) noticeReturn.focus();
-  }
-
-  function returnToNotice() {
-    setNoticeChrome("picker");
-    formNotice.hidden = false;
-    formNotice.classList.add("is-open");
-    var body = formNotice.querySelector(".form-notice-body");
-    if (body) body.scrollTop = 0;
-    setLocked(formNotice);
-    if (noticeRead.checked) {
-      revealRead();
-      noticeContinue.focus();
-    } else {
-      formNotice.focus();
-      requestAnimationFrame(refreshReadGate);
-    }
-  }
-
-  noticeBody.addEventListener("scroll", refreshReadGate, { passive: true });
-  noticeBody.addEventListener("scrollend", refreshReadGate);
-  noticeBody.addEventListener("touchend", refreshReadGate, { passive: true });
-  window.addEventListener("resize", refreshReadGate);
-  if ("ResizeObserver" in window) {
-    new ResizeObserver(refreshReadGate).observe(noticeBody);
-  }
-
-  noticeRead.addEventListener("change", function () {
-    noticeContinue.disabled = !noticeRead.checked;
-  });
-
-  noticeContinue.addEventListener("click", function () {
-    if (!readReached || !noticeRead.checked) return;
-    if (noticeMode === "picker") {
-      var select = document.getElementById("citySelect");
-      if (!select.value || !cityForms[select.value]) return;
-      hideFormNotice();
-      showApplyStep();
-      setLocked(overlay);
-      document.getElementById("formLink").focus();
-      return;
-    }
-    if (!pendingFormUrl) return;
-    var url = pendingFormUrl;
-    trackFormContinue(pendingCity);
-    window.open(url, "_blank", "noopener,noreferrer");
-    hideFormNotice();
-    resetNoticeGate();
-    setLocked(null);
-    if (noticeReturn && noticeReturn.focus) noticeReturn.focus();
-  });
-
-  noticeBack.addEventListener("click", closeFormNotice);
-
-  document.getElementById("cityContinue").addEventListener("click", function () {
-    var select = document.getElementById("citySelect");
-    if (!select.value) {
-      select.classList.add("is-invalid");
-      select.focus();
-      return;
-    }
-    select.classList.remove("is-invalid");
-    openFormNotice(cityForms[select.value], select, "picker");
-  });
-
-  document.getElementById("applyBack").addEventListener("click", returnToNotice);
-
-  document.getElementById("formLink").addEventListener("click", function (event) {
-    var href = this.getAttribute("href");
-    if (!href || href === "#") {
-      event.preventDefault();
-      return;
-    }
-    closeOverlay();
-  });
-
-  formNotice.querySelector(".form-notice-close").addEventListener("click", closeFormNotice);
-  formNotice.querySelector(".form-notice-backdrop").addEventListener("click", closeFormNotice);
-
-  document.querySelectorAll(".invite-links a").forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      event.preventDefault();
-      openFormNotice(link.getAttribute("href"), link, "direct");
-    });
-  });
-
-  document.addEventListener("click", trackDirectFormOpen);
-  document.addEventListener("auxclick", trackDirectFormOpen);
-
-  document.addEventListener("keydown", function (event) {
-    var dialog = formNotice.classList.contains("is-open") ? formNotice : (overlay.classList.contains("is-open") ? overlay : null);
-    if (event.key === "Escape") {
-      if (formNotice.classList.contains("is-open")) closeFormNotice();
-      else if (overlay.classList.contains("is-open")) closeOverlay();
-      return;
-    }
-    if (event.key !== "Tab" || !dialog) return;
-    var items = focusables(dialog);
-    if (!items.length) return;
-    var first = items[0];
-    var last = items[items.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
-
-  document.querySelectorAll("[data-art]").forEach(function (frame) {
-    var img = frame.querySelector("img");
-    if (!img) return;
-    img.addEventListener("error", function () { frame.classList.add("art-missing"); });
-  });
-
-  var params = new URLSearchParams(location.search);
-  if (params.get("invite") === "1") {
-    var clean = location.pathname.replace(/index\.html$/, "");
-    if (!clean) clean = "/";
-    history.replaceState(null, "", clean);
-    openOverlay();
-  }
 </script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script><script defer src="/_vercel/insights/script.js"></script>
 </body>
